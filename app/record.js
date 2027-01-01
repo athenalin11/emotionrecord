@@ -51,7 +51,7 @@ export default function RecordScreen() {
         // 權限授予後立即取得位置
         await getCurrentLocation();
       } else {
-        Alert.alert('需要權限', '請允許 APP 存取您的位置資訊');
+        Alert.alert('Permission needed', 'Please allow the app to access your location');
       }
     } catch (error) {
       console.error('❌ Error requesting location permission:', error);
@@ -88,7 +88,7 @@ export default function RecordScreen() {
         });
       } catch (error2) {
         console.error('❌ Error getting location (balanced):', error2);
-        Alert.alert('錯誤', '無法取得位置資訊\n請確認已開啟 GPS 定位功能');
+        Alert.alert('Error', 'Unable to get your location\nPlease make sure location services are enabled');
       }
     }
   };
@@ -131,16 +131,16 @@ export default function RecordScreen() {
       
       // 如果錄影失敗，詢問是否跳過
       Alert.alert(
-        '錄影失敗',
-        `無法錄製影片: ${error.message}\n\n是否跳過此步驟？`,
+        'Recording failed',
+        `Could not record video: ${error.message}\n\nSkip this step?`,
         [
           { 
-            text: '重試', 
+            text: 'Retry', 
             style: 'cancel',
-            onPress: () => console.log('用戶選擇重試')
+            onPress: () => console.log('User chose to retry')
           },
           { 
-            text: '跳過', 
+            text: 'Skip', 
             onPress: () => {
               console.log('⏭️ 用戶選擇跳過錄影');
               setRecordedVideo(`mock://skipped_${Date.now()}.mp4`);
@@ -174,18 +174,18 @@ export default function RecordScreen() {
       }
 
       Alert.alert(
-        '✅ 記錄成功！',
-        `已儲存:\n• 情緒問卷 #${sentimentId}\n• 影片記錄 #${vlogId}\n• GPS 位置 #${gpsId}`,
+        '✅ Entry saved!',
+        `Saved:\n• Mood survey #${sentimentId}\n• Video record #${vlogId}\n• GPS location #${gpsId}`,
         [
           {
-            text: '確定',
+            text: 'OK',
             onPress: () => router.back(),
           },
         ]
       );
     } catch (error) {
       console.error('❌ Error saving data:', error);
-      Alert.alert('錯誤', '儲存失敗');
+      Alert.alert('Error', 'Failed to save');
     }
   };
 
@@ -194,14 +194,14 @@ export default function RecordScreen() {
     return (
       <ScrollView style={styles.container}>
         <View style={styles.content}>
-          <Text style={styles.title}>📝 情緒問卷</Text>
-          <Text style={styles.subtitle}>請選擇最符合目前感受的選項 (1-9)</Text>
+          <Text style={styles.title}>📝 Mood Survey</Text>
+          <Text style={styles.subtitle}>Pick the option that best matches how you feel right now (1-9)</Text>
 
           {/* Valence: 愉悅度 */}
           <View style={styles.questionContainer}>
-            <Text style={styles.questionLabel}>😊 愉悅度 (Valence)</Text>
+            <Text style={styles.questionLabel}>😊 Valence</Text>
             <View style={styles.scaleContainer}>
-              <Text style={styles.scaleLabel}>不愉快</Text>
+              <Text style={styles.scaleLabel}>Unpleasant</Text>
               <View style={styles.scaleButtons}>
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                   <TouchableOpacity
@@ -215,15 +215,15 @@ export default function RecordScreen() {
                   </TouchableOpacity>
                 ))}
               </View>
-              <Text style={styles.scaleLabel}>愉快</Text>
+              <Text style={styles.scaleLabel}>Pleasant</Text>
             </View>
           </View>
 
           {/* Arousal: 激動度 */}
           <View style={styles.questionContainer}>
-            <Text style={styles.questionLabel}>⚡ 激動度 (Arousal)</Text>
+            <Text style={styles.questionLabel}>⚡ Arousal</Text>
             <View style={styles.scaleContainer}>
-              <Text style={styles.scaleLabel}>平靜</Text>
+              <Text style={styles.scaleLabel}>Calm</Text>
               <View style={styles.scaleButtons}>
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                   <TouchableOpacity
@@ -237,15 +237,15 @@ export default function RecordScreen() {
                   </TouchableOpacity>
                 ))}
               </View>
-              <Text style={styles.scaleLabel}>興奮</Text>
+              <Text style={styles.scaleLabel}>Excited</Text>
             </View>
           </View>
 
           {/* Dominance: 主導度 */}
           <View style={styles.questionContainer}>
-            <Text style={styles.questionLabel}>💪 主導度 (Dominance)</Text>
+            <Text style={styles.questionLabel}>💪 Dominance</Text>
             <View style={styles.scaleContainer}>
-              <Text style={styles.scaleLabel}>被控制</Text>
+              <Text style={styles.scaleLabel}>Controlled</Text>
               <View style={styles.scaleButtons}>
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                   <TouchableOpacity
@@ -259,16 +259,16 @@ export default function RecordScreen() {
                   </TouchableOpacity>
                 ))}
               </View>
-              <Text style={styles.scaleLabel}>主導</Text>
+              <Text style={styles.scaleLabel}>In control</Text>
             </View>
           </View>
 
           {/* 備註 */}
           <View style={styles.questionContainer}>
-            <Text style={styles.questionLabel}>📋 備註（選填）</Text>
+            <Text style={styles.questionLabel}>📋 Notes (optional)</Text>
             <TextInput
               style={styles.textInput}
-              placeholder="描述一下現在的心情..."
+              placeholder="Describe how you're feeling..."
               value={notes}
               onChangeText={setNotes}
               multiline
@@ -281,13 +281,13 @@ export default function RecordScreen() {
             onPress={async () => {
               // 進入錄影步驟前，重新確認位置
               if (!location) {
-                Alert.alert('提示', '正在取得位置資訊...');
+                Alert.alert('Notice', 'Getting your location...');
                 await getCurrentLocation();
               }
               setStep(2);
             }}
           >
-            <Text style={styles.nextButtonText}>下一步：錄製影片 →</Text>
+            <Text style={styles.nextButtonText}>Next: Record video →</Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -301,12 +301,12 @@ export default function RecordScreen() {
       return (
         <View style={styles.centerContainer}>
           <Text style={styles.permissionText}>
-            {Platform.OS === 'web' ? '🎥 網頁展示版不錄製影片' : '⚠️ 相機模組不可用'}
+            {Platform.OS === 'web' ? '🎥 The web demo does not record video' : '⚠️ Camera module unavailable'}
           </Text>
           <Text style={styles.subtitle}>
             {Platform.OS === 'web'
-              ? '手機 App 版會在此錄製 1 秒影片，網頁版以模擬影片代替'
-              : '這可能發生在 Expo Go 環境中'}
+              ? 'The mobile app records a 1-second video here; the web version uses a simulated video instead'
+              : 'This can happen in the Expo Go environment'}
           </Text>
           <TouchableOpacity 
             style={styles.nextButton} 
@@ -316,7 +316,7 @@ export default function RecordScreen() {
               setStep(3);
             }}
           >
-            <Text style={styles.nextButtonText}>跳過錄影，繼續 →</Text>
+            <Text style={styles.nextButtonText}>Skip recording, continue →</Text>
           </TouchableOpacity>
         </View>
       );
@@ -325,7 +325,7 @@ export default function RecordScreen() {
     if (!cameraPermission) {
       return (
         <View style={styles.centerContainer}>
-          <Text style={styles.permissionText}>正在載入相機權限...</Text>
+          <Text style={styles.permissionText}>Loading camera permission...</Text>
         </View>
       );
     }
@@ -333,8 +333,8 @@ export default function RecordScreen() {
     if (!cameraPermission.granted) {
       return (
         <View style={styles.centerContainer}>
-          <Text style={styles.permissionText}>📷 需要相機權限</Text>
-          <Text style={styles.subtitle}>允許 APP 使用相機來錄製 1 秒影片</Text>
+          <Text style={styles.permissionText}>📷 Camera permission needed</Text>
+          <Text style={styles.subtitle}>Allow the app to use the camera to record a 1-second video</Text>
           <TouchableOpacity 
             style={styles.permissionButton} 
             onPress={async () => {
@@ -343,7 +343,7 @@ export default function RecordScreen() {
               console.log('權限結果:', result);
             }}
           >
-            <Text style={styles.permissionButtonText}>授予相機權限</Text>
+            <Text style={styles.permissionButtonText}>Grant camera permission</Text>
           </TouchableOpacity>
           <TouchableOpacity 
             style={styles.cancelButton} 
@@ -352,7 +352,7 @@ export default function RecordScreen() {
               setStep(3);
             }}
           >
-            <Text style={styles.cancelButtonText}>跳過錄影</Text>
+            <Text style={styles.cancelButtonText}>Skip recording</Text>
           </TouchableOpacity>
         </View>
       );
@@ -362,21 +362,21 @@ export default function RecordScreen() {
       return (
         <View style={styles.container}>
           <View style={styles.content}>
-            <Text style={styles.title}>✅ 影片已錄製</Text>
-            <Text style={styles.subtitle}>1 秒影片已儲存</Text>
+            <Text style={styles.title}>✅ Video recorded</Text>
+            <Text style={styles.subtitle}>1-second video saved</Text>
             
             <TouchableOpacity 
               style={styles.nextButton} 
               onPress={() => setStep(3)}
             >
-              <Text style={styles.nextButtonText}>下一步：確認並儲存 →</Text>
+              <Text style={styles.nextButtonText}>Next: Review and save →</Text>
             </TouchableOpacity>
 
             <TouchableOpacity 
               style={styles.retakeButton} 
               onPress={() => setRecordedVideo(null)}
             >
-              <Text style={styles.retakeButtonText}>重新錄製</Text>
+              <Text style={styles.retakeButtonText}>Retake</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -393,8 +393,8 @@ export default function RecordScreen() {
             facing="back"
           >
             <View style={styles.cameraOverlay}>
-              <Text style={styles.cameraTitle}>🎥 錄製 1 秒影片</Text>
-              <Text style={styles.cameraSubtitle}>按下按鈕開始錄影</Text>
+              <Text style={styles.cameraTitle}>🎥 Record a 1-second video</Text>
+              <Text style={styles.cameraSubtitle}>Press the button to start recording</Text>
               
               <TouchableOpacity
                 style={[styles.recordButton, isRecording && styles.recordButtonActive]}
@@ -405,15 +405,15 @@ export default function RecordScreen() {
               </TouchableOpacity>
 
               {isRecording && (
-                <Text style={styles.recordingText}>● 錄影中...</Text>
+                <Text style={styles.recordingText}>● Recording...</Text>
               )}
             </View>
           </Camera>
         ) : (
           <View style={styles.cameraContainer}>
             <View style={styles.cameraOverlay}>
-              <Text style={styles.cameraTitle}>⚠️ 相機不可用</Text>
-              <Text style={styles.cameraSubtitle}>在 Expo Go 中可能無法使用相機</Text>
+              <Text style={styles.cameraTitle}>⚠️ Camera unavailable</Text>
+              <Text style={styles.cameraSubtitle}>The camera may not work in Expo Go</Text>
               <TouchableOpacity 
                 style={styles.nextButton} 
                 onPress={() => {
@@ -421,7 +421,7 @@ export default function RecordScreen() {
                   setStep(3);
                 }}
               >
-                <Text style={styles.nextButtonText}>跳過錄影 →</Text>
+                <Text style={styles.nextButtonText}>Skip recording →</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -434,45 +434,45 @@ export default function RecordScreen() {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.title}>✅ 確認資料</Text>
+        <Text style={styles.title}>✅ Review Entry</Text>
         
         <View style={styles.summaryCard}>
-          <Text style={styles.summaryTitle}>📊 情緒問卷</Text>
-          <Text style={styles.summaryText}>愉悅度: {valence}/9</Text>
-          <Text style={styles.summaryText}>激動度: {arousal}/9</Text>
-          <Text style={styles.summaryText}>主導度: {dominance}/9</Text>
-          {notes && <Text style={styles.summaryText}>備註: {notes}</Text>}
+          <Text style={styles.summaryTitle}>📊 Mood Survey</Text>
+          <Text style={styles.summaryText}>Valence: {valence}/9</Text>
+          <Text style={styles.summaryText}>Arousal: {arousal}/9</Text>
+          <Text style={styles.summaryText}>Dominance: {dominance}/9</Text>
+          {notes && <Text style={styles.summaryText}>Notes: {notes}</Text>}
         </View>
 
         <View style={styles.summaryCard}>
-          <Text style={styles.summaryTitle}>🎥 影片記錄</Text>
+          <Text style={styles.summaryTitle}>🎥 Video Record</Text>
           <Text style={styles.summaryText}>
-            {recordedVideo ? '✅ 已錄製 1 秒影片' : '❌ 未錄製'}
+            {recordedVideo ? '✅ 1-second video recorded' : '❌ Not recorded'}
           </Text>
         </View>
 
         <View style={styles.summaryCard}>
-          <Text style={styles.summaryTitle}>📍 GPS 位置</Text>
+          <Text style={styles.summaryTitle}>📍 GPS Location</Text>
           {location ? (
             <>
               <Text style={styles.summaryText}>
-                ✅ 緯度: {location.coords.latitude.toFixed(6)}
+                ✅ Latitude: {location.coords.latitude.toFixed(6)}
               </Text>
               <Text style={styles.summaryText}>
-                ✅ 經度: {location.coords.longitude.toFixed(6)}
+                ✅ Longitude: {location.coords.longitude.toFixed(6)}
               </Text>
               <Text style={styles.summaryText}>
-                精確度: ±{location.coords.accuracy?.toFixed(1)}m
+                Accuracy: ±{location.coords.accuracy?.toFixed(1)}m
               </Text>
             </>
           ) : (
             <>
-              <Text style={styles.summaryText}>❌ 無法取得位置</Text>
+              <Text style={styles.summaryText}>❌ Location unavailable</Text>
               <TouchableOpacity 
                 style={styles.retryLocationButton}
                 onPress={getCurrentLocation}
               >
-                <Text style={styles.retryLocationButtonText}>🔄 重新取得位置</Text>
+                <Text style={styles.retryLocationButtonText}>🔄 Retry location</Text>
               </TouchableOpacity>
             </>
           )}
@@ -484,12 +484,12 @@ export default function RecordScreen() {
           disabled={!location}
         >
           <Text style={styles.saveButtonText}>
-            {location ? '💾 儲存所有資料' : '⏳ 請先取得位置...'}
+            {location ? '💾 Save all data' : '⏳ Waiting for location...'}
           </Text>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.cancelButton} onPress={() => router.back()}>
-          <Text style={styles.cancelButtonText}>取消</Text>
+          <Text style={styles.cancelButtonText}>Cancel</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>

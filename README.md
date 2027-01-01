@@ -1,82 +1,86 @@
 # Emogo - Experience Sampling App
 
-情感體驗採樣應用程式，透過結構化問卷、影片記錄和 GPS 定位，收集使用者的情感狀態資料。
+An experience sampling app that collects users' emotional states through a structured survey, short video logs and GPS location.
 
-## 🌐 網頁展示版（改編版本說明）
+## 🌐 Web Demo (adapted version)
 
-本專案另提供可線上體驗的網頁版，**為原手機 App 的改編版本，非原始成品**。手機 App 的程式與行為保持不變，差異如下：
+A web version is available for online viewing. **It is an adapted version of the original mobile app, not the original product.** The mobile app's code and behavior are unchanged; the differences are:
 
-| 功能 | 手機 App（原版） | 網頁展示版 |
+| Feature | Mobile app (original) | Web demo |
 |---|---|---|
-| 資料儲存 | SQLite（`utils/database.js`） | 瀏覽器 localStorage（`utils/database.web.js`），資料不上傳 |
-| 影片錄製 | 相機錄製 1 秒 | 不支援，以模擬影片代替 |
-| 每日推播提醒 | 10:00 / 15:00 / 20:00 | 不支援 |
-| 資料匯出 | 系統分享面板 | 直接下載 JSON |
-| 提示對話框 | 原生 Alert | 瀏覽器 alert / confirm（`utils/alert.web.js`） |
-| GPS | 系統定位 | 瀏覽器定位（需 HTTPS 並允許權限） |
+| Data storage | SQLite (`utils/database.js`) | Browser localStorage (`utils/database.web.js`); data is never uploaded |
+| Video recording | 1-second camera recording | Not supported; a simulated video is used |
+| Daily push reminders | 10:00 / 15:00 / 20:00 | Not supported |
+| Data export | System share sheet | Direct JSON download |
+| Dialogs | Native Alert | Browser alert / confirm (`utils/alert.web.js`) |
+| GPS | Device location | Browser geolocation (requires HTTPS and permission) |
 
-首次開啟會放入 3 筆標註「示範資料」的紀錄；可在「設定」清除。
+On first visit, 3 records labeled "Demo data" are added; you can clear them in Settings.
 
-本機執行：`npm run web`　建置：`npx expo export -p web`（輸出 `dist/`，可部署至 Vercel / Netlify / GitHub Pages / EAS Hosting）。
+Run locally: `npm run web`. Build: `npx expo export -p web` (outputs `dist/`, deployable to GitHub Pages / Vercel / Netlify / EAS Hosting).
 
-## 應用程式資訊
+## App Info
 
-- 版本: 1.0.7
-- 平台: Android
-- 開發框架: Expo / React Native
+- Version: 1.0.7
+- Platform: Android
+- Framework: Expo / React Native
 
-## APK 下載連結
+## APK Download
 
-v1.0.7 - 正式版本  
+v1.0.7 - Release  
 https://expo.dev/accounts/athena_11/projects/emogo-frontend-athenalin11/builds/859b4afa-a978-40fc-8d72-94d2a7d20290
 
-## 主要功能
+## Features
 
-### 1. 情感評估問卷（PAD 模型）
-- Pleasure (愉悅度): 1-9 分量表
-- Arousal (激動度): 1-9 分量表  
-- Dominance (主導度): 1-9 分量表
-- 支援文字備註記錄當下想法
+### 1. Mood Survey (PAD model)
+- Pleasure (valence): 1-9 scale
+- Arousal: 1-9 scale
+- Dominance: 1-9 scale
+- Optional text notes
 
-### 2. 1 秒影片錄製
-- 自動錄製 1 秒短片
-- 若相機權限被拒絕，自動略過繼續流程
-- 影片儲存於本機快取
+### 2. 1-Second Video Recording
+- Automatically records a 1-second clip
+- If camera permission is denied, the step is skipped and the flow continues
+- Videos are stored in the local cache
 
-### 3. GPS 座標擷取
-- 多層級精確度策略（高精度 → 平衡模式）
-- 自動記錄經緯度和精確度
-- 權限被拒時使用預設座標
+### 3. GPS Capture
+- Multi-level accuracy strategy (high accuracy → balanced)
+- Automatically records latitude, longitude and accuracy
 
-### 4. 本地資料庫
-- 使用 SQLite 儲存所有記錄
-- 三個資料表：sentiment_records, vlog_records, gps_records
-- 支援歷史記錄瀏覽
+### 4. Local Database
+- All records are stored in SQLite
+- Three tables: sentiment_records, vlog_records, gps_records
+- History browsing
 
-### 5. 每日提醒通知
-- 每天三次固定時間提醒（10:00, 15:00, 20:00）
-- 可在設定頁面開關通知功能
+### 5. Daily Reminders
+- Three fixed reminders per day (10:00, 15:00, 20:00)
+- Can be toggled in Settings
 
-### 6. 資料匯出
-- 匯出為 JSON 格式
-- 透過系統分享功能選擇儲存位置
-- 包含所有情感、影片、GPS 記錄
+### 6. Data Export
+- Export as JSON
+- Choose where to save via the system share sheet
+- Includes all mood, video and GPS records
 
-## 專案結構
+## Project Structure
 
 ```
 app/
-├── _layout.js          # 根布局配置
-├── index.js            # 首頁（統計資訊）
-├── details.js          # 記錄流程頁面
+├── _layout.js          # Root layout
+├── index.js            # Redirects to the tabs
+├── record.js           # Recording flow (survey → video → confirm)
+├── history.js          # History screen
+├── details.js          # Example details screen
 └── (tabs)/
-    ├── _layout.js      # Tab 導航配置
-    ├── index.js        # 歷史記錄頁面
-    └── settings.js     # 設定頁面
+    ├── _layout.js      # Tab navigation
+    ├── index.js        # Home (statistics)
+    └── settings.js     # Settings
 utils/
-├── database.js         # SQLite 資料庫操作
-├── exportData.js       # 資料匯出功能
-└── notifications.js    # 通知排程管理
+├── database.js         # SQLite operations (native)
+├── database.web.js     # localStorage operations (web)
+├── alert.js / alert.web.js  # Alert wrapper (native / web)
+├── exportData.js       # Data export
+├── notifications.js    # Notification scheduling
+└── WebDemoBanner.js    # Banner shown on the web demo
 data/
 ├── sentiment_records.json
 ├── vlog_records.json
@@ -84,67 +88,66 @@ data/
 └── emogo_exported_data.json
 ```
 
-## 測試方法
+## Testing
 
-### 安裝測試
-1. 下載上方 APK 連結的檔案
-2. 在 Android 裝置上安裝（可能需要允許未知來源）
-3. 開啟應用程式
+### Install
+1. Download the APK from the link above
+2. Install it on an Android device (you may need to allow unknown sources)
+3. Open the app
 
-### 功能測試
+### Manual Tests
 
-**首次開啟**
-- 系統會請求相機、位置、通知權限
-- 建議全部允許以體驗完整功能
+**First launch**
+- The app asks for camera, location and notification permissions
+- Allowing all of them is recommended for the full experience
 
-**記錄流程測試**
-1. 點擊首頁「開始記錄」按鈕
-2. 填寫 PAD 三個維度的分數（1-9）
-3. （可選）輸入文字備註
-4. 點擊「下一步」
-5. 相機自動開始錄製 1 秒影片
-6. GPS 自動擷取座標
-7. 完成後顯示成功訊息
+**Recording flow**
+1. Tap "New Entry" on the home screen
+2. Rate the three PAD dimensions (1-9)
+3. (Optional) Add a text note
+4. Tap "Next"
+5. The camera records a 1-second video
+6. GPS coordinates are captured automatically
+7. A success message is shown when done
 
-**歷史記錄測試**
-1. 切換到「歷史」頁籤
-2. 查看所有記錄列表
-3. 每筆記錄顯示時間、情感分數、備註
+**History**
+1. Tap "View History" on the home screen
+2. Browse the list of records
+3. Each record shows time, mood scores and notes
 
-**資料匯出測試**
-1. 切換到「設定」頁籤
-2. 點擊「匯出所有資料」
-3. 選擇儲存位置（如 Google Drive, Files 等）
-4. 確認 JSON 檔案內容包含所有記錄
+**Data export**
+1. Open the "Settings" tab
+2. Tap "Export all data"
+3. Choose where to save (e.g. Google Drive, Files)
+4. Check that the JSON file contains all records
 
-**通知測試**
-- 在設定頁面開啟通知
-- 系統會在 10:00, 15:00, 20:00 發送提醒
-- 點擊通知可直接進入記錄流程
+**Notifications**
+- Set up daily reminders in Settings
+- Reminders are sent at 10:00, 15:00 and 20:00
 
-### 資料驗證
-- 匯出的 JSON 檔案應包含三個陣列
-- `sentiment_records`: 情感評估資料
-- `vlog_records`: 影片記錄路徑
-- `gps_records`: GPS 座標資料
-- 每筆記錄的時間戳應該一致（同一次記錄）
+### Data Validation
+- The exported JSON contains three arrays
+- `sentiment_records`: mood survey data
+- `vlog_records`: video file paths
+- `gps_records`: GPS coordinates
+- Records from the same entry share the same timestamp
 
-## 使用技術
+## Tech Stack
 
-| 套件 | 用途 |
+| Package | Purpose |
 |------|------|
-| expo-notifications | 每日提醒通知 |
-| expo-sqlite | 本地資料庫 |
-| expo-camera | 影片錄製 |
-| expo-file-system | 檔案操作 |
-| expo-sharing | 資料分享匯出 |
-| expo-location | GPS 定位 |
+| expo-notifications | Daily reminders |
+| expo-sqlite | Local database |
+| expo-camera | Video recording |
+| expo-file-system | File operations |
+| expo-sharing | Export sharing |
+| expo-location | GPS location |
 
-## 收集資料
+## Collected Data
 
-專案已收集 5 筆實際資料，時間跨度約 19 小時，資料檔案位於 data/ 資料夾。
+The project has collected 5 real records over about 19 hours; the data files are in the `data/` folder.
 
-## 相關連結
+## Links
 
 - GitHub Repository: https://github.com/ntu-info/emogo-frontend-athenalin11
 - Expo Project: https://expo.dev/accounts/athena_11/projects/emogo-frontend-athenalin11

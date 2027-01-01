@@ -20,7 +20,7 @@ export default function HistoryScreen() {
 
   const formatDate = (isoString) => {
     const date = new Date(isoString);
-    return date.toLocaleString('zh-TW', {
+    return date.toLocaleString('en-US', {
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
@@ -33,7 +33,7 @@ export default function HistoryScreen() {
     if (sentimentRecords.length === 0) {
       return (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>尚無情緒記錄</Text>
+          <Text style={styles.emptyText}>No mood records yet</Text>
         </View>
       );
     }
@@ -43,15 +43,15 @@ export default function HistoryScreen() {
         <Text style={styles.recordTime}>{formatDate(record.timestamp)}</Text>
         <View style={styles.recordContent}>
           <View style={styles.scoreRow}>
-            <Text style={styles.scoreLabel}>😊 愉悅度:</Text>
+            <Text style={styles.scoreLabel}>😊 Valence:</Text>
             <Text style={styles.scoreValue}>{record.valence}/9</Text>
           </View>
           <View style={styles.scoreRow}>
-            <Text style={styles.scoreLabel}>⚡ 激動度:</Text>
+            <Text style={styles.scoreLabel}>⚡ Arousal:</Text>
             <Text style={styles.scoreValue}>{record.arousal}/9</Text>
           </View>
           <View style={styles.scoreRow}>
-            <Text style={styles.scoreLabel}>💪 主導度:</Text>
+            <Text style={styles.scoreLabel}>💪 Dominance:</Text>
             <Text style={styles.scoreValue}>{record.dominance}/9</Text>
           </View>
           {record.notes && (
@@ -66,7 +66,7 @@ export default function HistoryScreen() {
     if (vlogRecords.length === 0) {
       return (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>尚無影片記錄</Text>
+          <Text style={styles.emptyText}>No video records yet</Text>
         </View>
       );
     }
@@ -75,7 +75,7 @@ export default function HistoryScreen() {
       <View key={record.id} style={styles.recordCard}>
         <Text style={styles.recordTime}>{formatDate(record.timestamp)}</Text>
         <View style={styles.recordContent}>
-          <Text style={styles.vlogInfo}>🎥 影片長度: {record.duration} 秒</Text>
+          <Text style={styles.vlogInfo}>🎥 Duration: {record.duration} sec</Text>
           <Text style={styles.vlogPath} numberOfLines={1}>
             📁 {record.video_uri}
           </Text>
@@ -88,7 +88,7 @@ export default function HistoryScreen() {
     if (gpsRecords.length === 0) {
       return (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>尚無位置記錄</Text>
+          <Text style={styles.emptyText}>No location records yet</Text>
         </View>
       );
     }
@@ -98,14 +98,14 @@ export default function HistoryScreen() {
         <Text style={styles.recordTime}>{formatDate(record.timestamp)}</Text>
         <View style={styles.recordContent}>
           <Text style={styles.gpsInfo}>
-            📍 緯度: {record.latitude.toFixed(6)}
+            📍 Latitude: {record.latitude.toFixed(6)}
           </Text>
           <Text style={styles.gpsInfo}>
-            📍 經度: {record.longitude.toFixed(6)}
+            📍 Longitude: {record.longitude.toFixed(6)}
           </Text>
           {record.accuracy && (
             <Text style={styles.gpsInfo}>
-              🎯 精確度: ±{record.accuracy.toFixed(1)}m
+              🎯 Accuracy: ±{record.accuracy.toFixed(1)}m
             </Text>
           )}
         </View>
@@ -116,7 +116,7 @@ export default function HistoryScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>📚 歷史記錄</Text>
+        <Text style={styles.title}>📚 History</Text>
       </View>
 
       {/* 標籤選擇器 */}
@@ -126,7 +126,7 @@ export default function HistoryScreen() {
           onPress={() => setActiveTab('sentiment')}
         >
           <Text style={[styles.tabText, activeTab === 'sentiment' && styles.tabTextActive]}>
-            情緒問卷 ({sentimentRecords.length})
+            Mood ({sentimentRecords.length})
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -134,7 +134,7 @@ export default function HistoryScreen() {
           onPress={() => setActiveTab('vlog')}
         >
           <Text style={[styles.tabText, activeTab === 'vlog' && styles.tabTextActive]}>
-            影片 ({vlogRecords.length})
+            Video ({vlogRecords.length})
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -142,7 +142,7 @@ export default function HistoryScreen() {
           onPress={() => setActiveTab('gps')}
         >
           <Text style={[styles.tabText, activeTab === 'gps' && styles.tabTextActive]}>
-            位置 ({gpsRecords.length})
+            Location ({gpsRecords.length})
           </Text>
         </TouchableOpacity>
       </View>

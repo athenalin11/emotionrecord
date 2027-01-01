@@ -87,20 +87,20 @@ export const exportAllData = async () => {
     if (isAvailable) {
       await Sharing.shareAsync(file.uri, {
         mimeType: 'application/json',
-        dialogTitle: '儲存資料檔案',
+        dialogTitle: 'Save data file',
         UTI: 'public.json'
       });
       console.log('✅ 分享對話框已開啟');
-      Alert.alert('✅ 成功', `資料已準備完成！\n檔案：${fileName}\n\n請選擇儲存位置`);
+      Alert.alert('✅ Success', `Data is ready!\nFile: ${fileName}\n\nChoose where to save it`);
       return true;
     } else {
-      Alert.alert('❌ 錯誤', '此裝置不支援檔案分享功能');
+      Alert.alert('❌ Error', 'File sharing is not supported on this device');
       return false;
     }
   } catch (error) {
     console.error('❌ Error exporting data:', error);
     console.error('錯誤詳情:', error.message, error.stack);
-    Alert.alert('❌ 匯出失敗', `錯誤: ${error.message}`);
+    Alert.alert('❌ Export failed', `Error: ${error.message}`);
     return false;
   }
 };

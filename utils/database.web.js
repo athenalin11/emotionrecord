@@ -35,9 +35,9 @@ const seedDemoData = () => {
   const now = Date.now();
   const hours = (h) => new Date(now - h * 3600 * 1000).toISOString();
   const demo = [
-    { h: 30, v: 7, a: 5, d: 6, notes: '（示範資料）今天天氣很好，心情不錯' },
-    { h: 22, v: 4, a: 7, d: 3, notes: '（示範資料）報告快到期，有點緊張' },
-    { h: 6, v: 8, a: 4, d: 7, notes: '（示範資料）和朋友吃完飯，很放鬆' },
+    { h: 30, v: 7, a: 5, d: 6, notes: '(Demo data) Beautiful weather today, feeling good' },
+    { h: 22, v: 4, a: 7, d: 3, notes: '(Demo data) Deadline coming up, a bit nervous' },
+    { h: 6, v: 8, a: 4, d: 7, notes: '(Demo data) Had dinner with friends, feeling relaxed' },
   ];
   demo.forEach((item) => {
     const timestamp = hours(item.h);

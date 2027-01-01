@@ -49,19 +49,19 @@ export default function HomeScreen() {
 
         {/* 統計資料卡片 */}
         <View style={styles.statsCard}>
-          <Text style={styles.statsTitle}>📈 目前記錄數</Text>
+          <Text style={styles.statsTitle}>📈 Records So Far</Text>
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>{stats.sentimentCount}</Text>
-              <Text style={styles.statLabel}>情緒問卷</Text>
+              <Text style={styles.statLabel}>Mood Surveys</Text>
             </View>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>{stats.vlogCount}</Text>
-              <Text style={styles.statLabel}>影片記錄</Text>
+              <Text style={styles.statLabel}>Video Logs</Text>
             </View>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>{stats.gpsCount}</Text>
-              <Text style={styles.statLabel}>位置記錄</Text>
+              <Text style={styles.statLabel}>Locations</Text>
             </View>
           </View>
         </View>
@@ -69,29 +69,29 @@ export default function HomeScreen() {
         {/* 功能按鈕 */}
         <View style={styles.buttonContainer}>
           <Link href="/record" asChild>
-            <Button title="📝 開始新記錄" color="#4CAF50" />
+            <Button title="📝 New Entry" color="#4CAF50" />
           </Link>
           
           <View style={styles.spacing} />
           
           <Link href="/history" asChild>
-            <Button title="📚 查看歷史記錄" color="#2196F3" />
+            <Button title="📚 View History" color="#2196F3" />
           </Link>
 
           <View style={styles.spacing} />
 
           <Link href="/(tabs)/settings" asChild>
-            <Button title="⚙️ 設定" color="#9E9E9E" />
+            <Button title="⚙️ Settings" color="#9E9E9E" />
           </Link>
         </View>
 
         {/* 提示訊息 */}
         <View style={styles.infoBox}>
           <Text style={styles.infoText}>
-            💡 每天會在 10:00、15:00、20:00 收到提醒通知
+            💡 Daily reminders arrive at 10:00, 15:00 and 20:00
           </Text>
           <Text style={styles.infoText}>
-            📱 點擊「開始新記錄」來記錄心情、拍攝影片和位置
+            📱 Tap "New Entry" to log your mood, a short video and your location
           </Text>
         </View>
       </View>

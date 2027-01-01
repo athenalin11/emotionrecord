@@ -83,9 +83,9 @@ export const scheduleDailyNotifications = async () => {
     await cancelAllNotifications();
 
     const times = [
-      { hour: 10, minute: 0, title: '早安！', body: '記錄一下現在的心情吧 🌅' },
-      { hour: 15, minute: 0, title: '午安！', body: '該記錄下午的心情了 ☀️' },
-      { hour: 20, minute: 0, title: '晚安！', body: '睡前記錄今天的心情 🌙' },
+      { hour: 10, minute: 0, title: 'Good morning!', body: 'Take a moment to log how you feel 🌅' },
+      { hour: 15, minute: 0, title: 'Good afternoon!', body: 'Time to log your afternoon mood ☀️' },
+      { hour: 20, minute: 0, title: 'Good evening!', body: 'Log your mood before bed 🌙' },
     ];
 
     for (const time of times) {
@@ -121,8 +121,8 @@ export const sendTestNotification = async () => {
   try {
     await Notifications.scheduleNotificationAsync({
       content: {
-        title: '測試通知 🔔',
-        body: '通知功能正常運作！',
+        title: 'Test Notification 🔔',
+        body: 'Notifications are working!',
         data: { type: 'test' },
       },
       trigger: {

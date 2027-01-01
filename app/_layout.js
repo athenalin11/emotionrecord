@@ -16,16 +16,16 @@ export default function RootLayout() {
         <Stack.Screen
           name="record"
           options={{ 
-            title: "新記錄",
-            headerBackTitle: "返回",
+            title: "New Entry",
+            headerBackTitle: "Back",
           }}
         />
         {/* History screen for viewing past records */}
         <Stack.Screen
           name="history"
           options={{ 
-            title: "歷史記錄",
-            headerBackTitle: "返回",
+            title: "History",
+            headerBackTitle: "Back",
           }}
         />
         {/* This screen is pushed on top of tabs when you navigate to /details */}

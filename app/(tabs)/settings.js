@@ -38,53 +38,53 @@ export default function SettingsScreen() {
 
   const handleExportAll = async () => {
     try {
-      console.log('🔄 開始匯出流程...');
+      console.log('🔄 Starting export...');
       const success = await exportAllData();
       if (success) {
-        Alert.alert('✅ 成功', '資料已匯出並可分享\n\n檔案名稱: emogo_exported_data.json');
+        Alert.alert('✅ Success', 'Data exported and ready to share\n\nFile name: emogo_exported_data.json');
       } else {
-        Alert.alert('⚠️ 提示', '分享功能不可用，但資料已儲存到裝置');
+        Alert.alert('⚠️ Notice', 'Sharing is unavailable, but the data was saved to the device');
       }
     } catch (error) {
-      console.error('匯出錯誤:', error);
-      Alert.alert('❌ 失敗', `資料匯出失敗:\n${error.message}`);
+      console.error('Export error:', error);
+      Alert.alert('❌ Failed', `Data export failed:\n${error.message}`);
     }
   };
 
   const handleExportSentiment = async () => {
     const success = await exportSentimentData();
     if (success) {
-      Alert.alert('成功', '情緒問卷資料已匯出');
+      Alert.alert('Success', 'Mood survey data exported');
     }
   };
 
   const handleExportVlog = async () => {
     const success = await exportVlogData();
     if (success) {
-      Alert.alert('成功', '影片資料已匯出');
+      Alert.alert('Success', 'Video data exported');
     }
   };
 
   const handleExportGps = async () => {
     const success = await exportGpsData();
     if (success) {
-      Alert.alert('成功', 'GPS 資料已匯出');
+      Alert.alert('Success', 'GPS data exported');
     }
   };
 
   const handleClearData = () => {
     Alert.alert(
-      '確認刪除',
-      '確定要刪除所有資料嗎？此操作無法復原。',
+      'Confirm Delete',
+      'Delete all data? This cannot be undone.',
       [
-        { text: '取消', style: 'cancel' },
+        { text: 'Cancel', style: 'cancel' },
         {
-          text: '刪除',
+          text: 'Delete',
           style: 'destructive',
           onPress: () => {
             clearAllData();
             loadStats();
-            Alert.alert('完成', '所有資料已刪除');
+            Alert.alert('Done', 'All data has been deleted');
           },
         },
       ]
@@ -93,48 +93,48 @@ export default function SettingsScreen() {
 
   const handleTestNotification = async () => {
     if (Platform.OS === 'web') {
-      Alert.alert('網頁展示版', '網頁版不支援推播通知，手機 App 版才有此功能');
+      Alert.alert('Web Demo', 'Push notifications are not supported in the web version. They are available in the mobile app.');
       return;
     }
     await sendTestNotification();
-    Alert.alert('測試通知', '測試通知將在 2 秒後顯示');
+    Alert.alert('Test Notification', 'A test notification will appear in 2 seconds');
   };
 
   const handleSetupNotifications = async () => {
     if (Platform.OS === 'web') {
-      Alert.alert('網頁展示版', '網頁版不支援推播通知，手機 App 版會每日 10:00、15:00、20:00 提醒');
+      Alert.alert('Web Demo', 'Push notifications are not supported in the web version. The mobile app sends reminders daily at 10:00, 15:00 and 20:00.');
       return;
     }
     await scheduleDailyNotifications();
     await loadNotificationStatus();
-    Alert.alert('完成', '已設定每日提醒（10:00、15:00、20:00）');
+    Alert.alert('Done', 'Daily reminders set (10:00, 15:00, 20:00)');
   };
 
   const handleCancelNotifications = async () => {
     await cancelAllNotifications();
     await loadNotificationStatus();
-    Alert.alert('完成', '已取消所有通知');
+    Alert.alert('Done', 'All notifications cancelled');
   };
 
   return (
     <ScrollView style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.title}>⚙️ 設定</Text>
+        <Text style={styles.title}>⚙️ Settings</Text>
 
         {/* 資料統計 */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>📊 資料統計</Text>
+          <Text style={styles.sectionTitle}>📊 Statistics</Text>
           <View style={styles.statsContainer}>
             <View style={styles.statRow}>
-              <Text style={styles.statLabel}>情緒問卷記錄</Text>
+              <Text style={styles.statLabel}>Mood survey records</Text>
               <Text style={styles.statValue}>{stats.sentiment}</Text>
             </View>
             <View style={styles.statRow}>
-              <Text style={styles.statLabel}>影片記錄</Text>
+              <Text style={styles.statLabel}>Video records</Text>
               <Text style={styles.statValue}>{stats.vlog}</Text>
             </View>
             <View style={styles.statRow}>
-              <Text style={styles.statLabel}>GPS 記錄</Text>
+              <Text style={styles.statLabel}>GPS records</Text>
               <Text style={styles.statValue}>{stats.gps}</Text>
             </View>
           </View>
@@ -142,53 +142,53 @@ export default function SettingsScreen() {
 
         {/* 資料匯出 */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>📤 資料匯出</Text>
+          <Text style={styles.sectionTitle}>📤 Export Data</Text>
           <TouchableOpacity style={styles.button} onPress={handleExportAll}>
-            <Text style={styles.buttonText}>匯出所有資料</Text>
+            <Text style={styles.buttonText}>Export all data</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.buttonSecondary} onPress={handleExportSentiment}>
-            <Text style={styles.buttonSecondaryText}>僅匯出情緒問卷</Text>
+            <Text style={styles.buttonSecondaryText}>Export mood surveys only</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.buttonSecondary} onPress={handleExportVlog}>
-            <Text style={styles.buttonSecondaryText}>僅匯出影片記錄</Text>
+            <Text style={styles.buttonSecondaryText}>Export video records only</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.buttonSecondary} onPress={handleExportGps}>
-            <Text style={styles.buttonSecondaryText}>僅匯出 GPS 記錄</Text>
+            <Text style={styles.buttonSecondaryText}>Export GPS records only</Text>
           </TouchableOpacity>
         </View>
 
         {/* 通知設定 */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>🔔 通知設定</Text>
+          <Text style={styles.sectionTitle}>🔔 Notifications</Text>
           <Text style={styles.infoText}>
-            已排程通知: {notificationCount} 個
+            Scheduled notifications: {notificationCount}
           </Text>
           <TouchableOpacity style={styles.button} onPress={handleSetupNotifications}>
-            <Text style={styles.buttonText}>設定每日提醒</Text>
+            <Text style={styles.buttonText}>Set up daily reminders</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.buttonSecondary} onPress={handleTestNotification}>
-            <Text style={styles.buttonSecondaryText}>發送測試通知</Text>
+            <Text style={styles.buttonSecondaryText}>Send test notification</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.buttonSecondary} onPress={handleCancelNotifications}>
-            <Text style={styles.buttonSecondaryText}>取消所有通知</Text>
+            <Text style={styles.buttonSecondaryText}>Cancel all notifications</Text>
           </TouchableOpacity>
         </View>
 
         {/* 危險區域 */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>⚠️ 危險區域</Text>
+          <Text style={styles.sectionTitle}>⚠️ Danger Zone</Text>
           <TouchableOpacity style={styles.dangerButton} onPress={handleClearData}>
-            <Text style={styles.dangerButtonText}>刪除所有資料</Text>
+            <Text style={styles.dangerButtonText}>Delete all data</Text>
           </TouchableOpacity>
         </View>
 
         {/* 關於 */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>ℹ️ 關於</Text>
+          <Text style={styles.sectionTitle}>ℹ️ About</Text>
           <Text style={styles.aboutText}>Emogo - Experience Sampling App</Text>
-          <Text style={styles.aboutText}>版本 1.0.0</Text>
+          <Text style={styles.aboutText}>Version 1.0.0</Text>
           <Text style={styles.aboutText}>
-            收集結構化與非結構化的主動/被動資料
+            Collects structured and unstructured active/passive data
           </Text>
         </View>
       </View>

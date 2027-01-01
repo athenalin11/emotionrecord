@@ -1,5 +1,5 @@
-// 原生版 (iOS / Android)：直接使用 React Native 的 Alert。
-// 網頁版請見 alert.web.js（react-native-web 的 Alert.alert 是空實作）。
+// Native (iOS / Android): use React Native's Alert directly.
+// For the web build see alert.web.js (react-native-web's Alert.alert is a no-op).
 import { Alert } from 'react-native';
 
 export default Alert;

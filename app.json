@@ -6,14 +6,14 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "允許 Emogo 使用相機來記錄影片。",
-          "microphonePermission": "允許 Emogo 使用麥克風來記錄音訊。"
+          "cameraPermission": "Allow Emogo to use the camera to record videos.",
+          "microphonePermission": "Allow Emogo to use the microphone to record audio."
         }
       ],
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "允許 Emogo 取得您的位置資訊。"
+          "locationAlwaysAndWhenInUsePermission": "Allow Emogo to access your location."
         }
       ]
     ],
@@ -66,9 +66,9 @@
       "bundleIdentifier": "com.athena11.emogo",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSCameraUsageDescription": "允許 Emogo 使用相機來記錄影片。",
-        "NSMicrophoneUsageDescription": "允許 Emogo 使用麥克風來記錄音訊。",
-        "NSLocationWhenInUseUsageDescription": "允許 Emogo 取得您的位置資訊。"
+        "NSCameraUsageDescription": "Allow Emogo to use the camera to record videos.",
+        "NSMicrophoneUsageDescription": "Allow Emogo to use the microphone to record audio.",
+        "NSLocationWhenInUseUsageDescription": "Allow Emogo to access your location."
       }
     }
   }

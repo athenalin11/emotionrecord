@@ -12,14 +12,14 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: "首頁",
+          title: "Home",
           tabBarIcon: () => <Text>🏠</Text>,
         }}
       />
       <Tabs.Screen
         name="settings"
         options={{
-          title: "設定",
+          title: "Settings",
           tabBarIcon: () => <Text>⚙️</Text>,
         }}
       />
