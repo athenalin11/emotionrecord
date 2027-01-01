@@ -1,0 +1,113 @@
+{
+  "sentiment_records": [
+    {
+      "id": 5,
+      "timestamp": "2025-11-26T15:16:01.541Z",
+      "valence": 5,
+      "arousal": 5,
+      "dominance": 5,
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "timestamp": "2025-11-26T13:53:05.798Z",
+      "valence": 2,
+      "arousal": 5,
+      "dominance": 5,
+      "notes": "突然想起下午其實有課遲到了"
+    },
+    {
+      "id": 3,
+      "timestamp": "2025-11-26T04:58:13.587Z",
+      "valence": 6,
+      "arousal": 2,
+      "dominance": 6,
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "timestamp": "2025-11-25T20:58:26.071Z",
+      "valence": 2,
+      "arousal": 1,
+      "dominance": 2,
+      "notes": "想睡覺"
+    },
+    {
+      "id": 1,
+      "timestamp": "2025-11-25T20:14:23.277Z",
+      "valence": 1,
+      "arousal": 1,
+      "dominance": 1,
+      "notes": ""
+    }
+  ],
+  "vlog_records": [
+    {
+      "id": 5,
+      "timestamp": "2025-11-26T15:16:01.550Z",
+      "video_path": "file:///data/user/0/com.athena11.emogo/cache/Camera/01fa77ad-20f5-4956-a4b9-112b61f3365e.mp4",
+      "duration": 1
+    },
+    {
+      "id": 4,
+      "timestamp": "2025-11-26T13:53:05.815Z",
+      "video_path": "mock://skipped.mp4",
+      "duration": 1
+    },
+    {
+      "id": 3,
+      "timestamp": "2025-11-26T04:58:13.604Z",
+      "video_path": "mock://skipped.mp4",
+      "duration": 1
+    },
+    {
+      "id": 2,
+      "timestamp": "2025-11-25T20:58:26.088Z",
+      "video_path": "mock://skipped.mp4",
+      "duration": 1
+    },
+    {
+      "id": 1,
+      "timestamp": "2025-11-25T20:14:23.293Z",
+      "video_path": "mock://skipped.mp4",
+      "duration": 1
+    }
+  ],
+  "gps_records": [
+    {
+      "id": 5,
+      "timestamp": "2025-11-26T15:16:01.555Z",
+      "latitude": 25.0297298,
+      "longitude": 121.4618649,
+      "accuracy": 100
+    },
+    {
+      "id": 4,
+      "timestamp": "2025-11-26T13:53:05.821Z",
+      "latitude": 25.0299349,
+      "longitude": 121.4622483,
+      "accuracy": 11.6850004196167
+    },
+    {
+      "id": 3,
+      "timestamp": "2025-11-26T04:58:13.610Z",
+      "latitude": 25.0303095,
+      "longitude": 121.462222,
+      "accuracy": 100
+    },
+    {
+      "id": 2,
+      "timestamp": "2025-11-25T20:58:26.097Z",
+      "latitude": 25.0299261,
+      "longitude": 121.4622269,
+      "accuracy": 16.559999465942383
+    },
+    {
+      "id": 1,
+      "timestamp": "2025-11-25T20:14:23.303Z",
+      "latitude": 25.0299778,
+      "longitude": 121.462222,
+      "accuracy": 100
+    }
+  ]
+}

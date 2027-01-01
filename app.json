@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "scheme": "acme",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "允許 Emogo 使用相機來記錄影片。",
+          "microphonePermission": "允許 Emogo 使用麥克風來記錄音訊。"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "允許 Emogo 取得您的位置資訊。"
+        }
+      ]
+    ],
+    "name": "Emogo",
+    "experiments": {
+      "baseUrl": "/emotionrecord"
+    },
+    "slug": "emogo-frontend-athenalin11",
+    "version": "1.0.8",
+    "orientation": "portrait",
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "android": {
+      "package": "com.athena11.emogo",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "RECEIVE_BOOT_COMPLETED",
+        "SCHEDULE_EXACT_ALARM",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "36926c58-2d31-4866-ab0e-c44eb28c7ac7"
+      }
+    },
+    "owner": "athena_11",
+    "ios": {
+      "bundleIdentifier": "com.athena11.emogo",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "允許 Emogo 使用相機來記錄影片。",
+        "NSMicrophoneUsageDescription": "允許 Emogo 使用麥克風來記錄音訊。",
+        "NSLocationWhenInUseUsageDescription": "允許 Emogo 取得您的位置資訊。"
+      }
+    }
+  }
+}

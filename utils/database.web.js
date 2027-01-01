@@ -1,0 +1,117 @@
+// 網頁版資料層：用瀏覽器 localStorage 取代 expo-sqlite。
+// API 與 database.js（原生 SQLite 版）完全相同，Metro 在 web 打包時會自動選用本檔。
+// 資料只存在使用者自己的瀏覽器，不會上傳到任何伺服器。
+
+const KEYS = {
+  sentiment: 'emogo_sentiment_records',
+  vlog: 'emogo_vlog_records',
+  gps: 'emogo_gps_records',
+};
+const SEEDED_KEY = 'emogo_demo_seeded';
+
+const read = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    return [];
+  }
+};
+
+const write = (key, rows) => localStorage.setItem(key, JSON.stringify(rows));
+
+const insert = (key, row) => {
+  const rows = read(key);
+  const id = rows.reduce((max, r) => Math.max(max, r.id), 0) + 1;
+  rows.push({ id, ...row });
+  write(key, rows);
+  return id;
+};
+
+const sortDesc = (rows) => rows.sort((a, b) => (a.timestamp < b.timestamp ? 1 : -1));
+
+// 第一次造訪時放入幾筆示範資料，讓展示頁不會是空的
+const seedDemoData = () => {
+  if (localStorage.getItem(SEEDED_KEY)) return;
+  const now = Date.now();
+  const hours = (h) => new Date(now - h * 3600 * 1000).toISOString();
+  const demo = [
+    { h: 30, v: 7, a: 5, d: 6, notes: '（示範資料）今天天氣很好，心情不錯' },
+    { h: 22, v: 4, a: 7, d: 3, notes: '（示範資料）報告快到期，有點緊張' },
+    { h: 6, v: 8, a: 4, d: 7, notes: '（示範資料）和朋友吃完飯，很放鬆' },
+  ];
+  demo.forEach((item) => {
+    const timestamp = hours(item.h);
+    insert(KEYS.sentiment, {
+      timestamp,
+      valence: item.v,
+      arousal: item.a,
+      dominance: item.d,
+      notes: item.notes,
+    });
+    insert(KEYS.vlog, { timestamp, video_uri: 'mock://web_demo.mp4', duration: 1 });
+    insert(KEYS.gps, { timestamp, latitude: 25.0173, longitude: 121.5398, accuracy: 20 });
+  });
+  localStorage.setItem(SEEDED_KEY, '1');
+};
+
+export const initDatabase = () => {
+  try {
+    seedDemoData();
+    console.log('✅ Web storage initialized (localStorage)');
+  } catch (error) {
+    console.error('❌ Web storage initialization error:', error);
+  }
+};
+
+export const insertSentimentRecord = (valence, arousal, dominance, notes = '') => {
+  try {
+    return insert(KEYS.sentiment, {
+      timestamp: new Date().toISOString(),
+      valence,
+      arousal,
+      dominance,
+      notes,
+    });
+  } catch (error) {
+    console.error('❌ Error inserting sentiment record:', error);
+    return null;
+  }
+};
+
+export const insertVlogRecord = (videoUri, duration) => {
+  try {
+    return insert(KEYS.vlog, {
+      timestamp: new Date().toISOString(),
+      video_uri: videoUri,
+      duration,
+    });
+  } catch (error) {
+    console.error('❌ Error inserting vlog record:', error);
+    return null;
+  }
+};
+
+export const insertGpsRecord = (latitude, longitude, accuracy = null) => {
+  try {
+    return insert(KEYS.gps, {
+      timestamp: new Date().toISOString(),
+      latitude,
+      longitude,
+      accuracy,
+    });
+  } catch (error) {
+    console.error('❌ Error inserting GPS record:', error);
+    return null;
+  }
+};
+
+export const getAllSentimentRecords = () => sortDesc(read(KEYS.sentiment));
+export const getAllVlogRecords = () => sortDesc(read(KEYS.vlog));
+export const getAllGpsRecords = () => sortDesc(read(KEYS.gps));
+
+export const clearAllData = () => {
+  Object.values(KEYS).forEach((key) => localStorage.removeItem(key));
+  // 保留 SEEDED_KEY，清除後不會再自動塞回示範資料
+};
+
+export default null;
