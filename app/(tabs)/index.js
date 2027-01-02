@@ -105,20 +105,22 @@ export default function HomeScreen() {
 
         {/* 功能按鈕 */}
         <View style={styles.buttonContainer}>
+          {/* Note: <Link asChild> merges `style` with object spread, so pass a flattened
+              object (an array would become {0: ..., 1: ...} and crash on web). */}
           <Link href="/record" asChild>
-            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]}>
+            <TouchableOpacity style={StyleSheet.flatten([styles.btn, { backgroundColor: colors.primary }])}>
               <Text style={styles.btnText}>New Entry</Text>
             </TouchableOpacity>
           </Link>
 
           <Link href="/history" asChild>
-            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.secondary }]}>
+            <TouchableOpacity style={StyleSheet.flatten([styles.btn, { backgroundColor: colors.secondary }])}>
               <Text style={styles.btnText}>View History</Text>
             </TouchableOpacity>
           </Link>
 
           <Link href="/(tabs)/settings" asChild>
-            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.neutral }]}>
+            <TouchableOpacity style={StyleSheet.flatten([styles.btn, { backgroundColor: colors.neutral }])}>
               <Text style={styles.btnText}>Settings</Text>
             </TouchableOpacity>
           </Link>
