@@ -66,7 +66,8 @@ export default function HomeScreen() {
         <Text style={styles.title}>Emogo</Text>
         <Text style={styles.subtitle}>A quiet place to check in with yourself</Text>
 
-        {/* Recent mood */}
+        {/* Recent mood + statistics: side by side on wide screens, stacked on phones */}
+        <View style={styles.cardRow}>
         <View
           style={[
             styles.moodCard,
@@ -101,6 +102,7 @@ export default function HomeScreen() {
               <Text style={styles.statLabel}>Locations</Text>
             </View>
           </View>
+        </View>
         </View>
 
         {/* 功能按鈕 */}
@@ -148,7 +150,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    maxWidth: 560,
+    maxWidth: 980,
     width: "100%",
     alignSelf: "center",
   },
@@ -167,11 +169,20 @@ const styles = StyleSheet.create({
     color: colors.textSoft,
     marginBottom: 24,
   },
+  // Cards wrap: 1 column on phones, 2 columns once there is room (>= ~620px)
+  cardRow: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginHorizontal: -8,
+  },
   moodCard: {
     backgroundColor: colors.chip,
     borderRadius: 20,
     padding: 20,
     marginBottom: 16,
+    marginHorizontal: 8,
+    flexGrow: 1,
+    flexBasis: 280,
   },
   moodCardLabel: {
     fontSize: 12,
@@ -200,7 +211,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     borderRadius: 20,
     padding: 20,
-    marginBottom: 20,
+    marginBottom: 16,
+    marginHorizontal: 8,
+    flexGrow: 1,
+    flexBasis: 280,
     ...shadow,
   },
   statsTitle: {
@@ -227,13 +241,19 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   buttonContainer: {
-    marginBottom: 20,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    marginHorizontal: -6,
+    marginBottom: 12,
   },
   btn: {
     borderRadius: 16,
     paddingVertical: 14,
     alignItems: "center",
     marginBottom: 12,
+    marginHorizontal: 6,
+    flexGrow: 1,
+    flexBasis: 180,
   },
   btnText: {
     color: colors.primaryText,

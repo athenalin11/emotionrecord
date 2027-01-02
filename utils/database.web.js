@@ -79,15 +79,19 @@ export const insertSentimentRecord = (valence, arousal, dominance, notes = '') =
 };
 
 export const insertVlogRecord = (videoUri, duration) => {
+  const timestamp = new Date().toISOString();
   try {
-    return insert(KEYS.vlog, {
-      timestamp: new Date().toISOString(),
-      video_uri: videoUri,
-      duration,
-    });
+    return insert(KEYS.vlog, { timestamp, video_uri: videoUri, duration });
   } catch (error) {
-    console.error('❌ Error inserting vlog record:', error);
-    return null;
+    // localStorage quota exceeded (webcam clips are stored as data URLs):
+    // keep the record but drop the clip so the entry still saves.
+    console.warn('⚠️ Could not store video clip, saving without it:', error);
+    try {
+      return insert(KEYS.vlog, { timestamp, video_uri: 'mock://web_video_too_large.webm', duration });
+    } catch (error2) {
+      console.error('❌ Error inserting vlog record:', error2);
+      return null;
+    }
   }
 };
 

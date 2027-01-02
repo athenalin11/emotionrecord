@@ -9,7 +9,7 @@ A web version is available for online viewing. **It is an adapted version of the
 | Feature | Mobile app (original) | Web demo |
 |---|---|---|
 | Data storage | SQLite (`utils/database.js`) | Browser localStorage (`utils/database.web.js`); data is never uploaded |
-| Video recording | 1-second camera recording | Not supported; a simulated video is used |
+| Video recording | 1-second camera recording (file on device) | 1-second webcam clip via the browser (stored in localStorage; needs HTTPS + camera permission) |
 | Daily push reminders | 10:00 / 15:00 / 20:00 | Not supported |
 | Data export | System share sheet | Direct JSON download |
 | Dialogs | Native Alert | Browser alert / confirm (`utils/alert.web.js`) |

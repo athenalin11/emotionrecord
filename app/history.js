@@ -2,6 +2,7 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-nati
 import { useState, useEffect } from "react";
 import { getAllSentimentRecords, getAllVlogRecords, getAllGpsRecords } from "../utils/database";
 import { colors, getMood, shadow } from "../utils/theme";
+import VideoPreview from "../utils/VideoPreview";
 
 export default function HistoryScreen() {
   const [sentimentRecords, setSentimentRecords] = useState([]);
@@ -110,8 +111,9 @@ export default function HistoryScreen() {
         <View style={styles.recordContent}>
           <Text style={styles.vlogInfo}>🎥 Duration: {record.duration} sec</Text>
           <Text style={styles.vlogPath} numberOfLines={1}>
-            {record.video_uri}
+            {record.video_uri.startsWith('data:') ? 'Webcam clip (stored in this browser)' : record.video_uri}
           </Text>
+          <VideoPreview uri={record.video_uri} />
         </View>
       </View>
       );
@@ -188,7 +190,7 @@ export default function HistoryScreen() {
       </View>
 
       {/* 記錄列表 */}
-      <ScrollView style={styles.scrollView}>
+      <ScrollView style={styles.scrollView} contentContainerStyle={styles.listContent}>
         {activeTab === 'sentiment' && renderSentimentRecords()}
         {activeTab === 'vlog' && renderVlogRecords()}
         {activeTab === 'gps' && renderGpsRecords()}
@@ -243,6 +245,17 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
   },
+  // Cards wrap into 1 column on phones and 2-3 columns on wide screens
+  listContent: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "flex-start",
+    alignContent: "flex-start",
+    maxWidth: 1100,
+    width: "100%",
+    alignSelf: "center",
+    paddingBottom: 24,
+  },
   recordCard: {
     backgroundColor: colors.card,
     borderRadius: 16,
@@ -250,6 +263,9 @@ const styles = StyleSheet.create({
     borderLeftColor: colors.border,
     padding: 16,
     marginBottom: 12,
+    marginHorizontal: 6,
+    flexGrow: 1,
+    flexBasis: 300,
     ...shadow,
   },
   cardHeader: {
@@ -313,6 +329,7 @@ const styles = StyleSheet.create({
   },
   emptyContainer: {
     flex: 1,
+    width: "100%",
     alignItems: "center",
     justifyContent: "center",
     padding: 40,

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import * as Location from "expo-location";
 import { insertSentimentRecord, insertVlogRecord, insertGpsRecord } from "../utils/database";
 import { colors, getMood } from "../utils/theme";
+import WebCamera from "../utils/WebCamera";
 
 // 延遲導入 Camera 以避免初始化錯誤
 let Camera = null;
@@ -307,17 +308,34 @@ export default function RecordScreen() {
 
   // 步驟 2: 錄影
   if (step === 2) {
-    // 檢查相機模組是否可用（網頁版瀏覽器不支援 recordAsync，直接略過錄影）
-    if (Platform.OS === 'web' || !Camera || !useCameraPermissions) {
+    // Web: record with the browser webcam (MediaRecorder)
+    if (Platform.OS === 'web') {
+      return (
+        <ScrollView style={styles.container} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
+          <WebCamera
+            accentColor={mood.color}
+            onRecorded={(dataUrl) => {
+              setRecordedVideo(dataUrl);
+              setStep(3);
+            }}
+            onSkip={() => {
+              setRecordedVideo(`mock://skipped_${Date.now()}.mp4`);
+              setStep(3);
+            }}
+          />
+        </ScrollView>
+      );
+    }
+
+    // 檢查相機模組是否可用
+    if (!Camera || !useCameraPermissions) {
       return (
         <View style={styles.centerContainer}>
           <Text style={styles.permissionText}>
-            {Platform.OS === 'web' ? '🎥 The web demo does not record video' : '⚠️ Camera module unavailable'}
+            ⚠️ Camera module unavailable
           </Text>
           <Text style={styles.subtitle}>
-            {Platform.OS === 'web'
-              ? 'The mobile app records a 1-second video here; the web version uses a simulated video instead'
-              : 'This can happen in the Expo Go environment'}
+            This can happen in the Expo Go environment
           </Text>
           <TouchableOpacity 
             style={styles.nextButton} 
@@ -521,7 +539,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: 20,
-    maxWidth: 560,
+    maxWidth: 720,
     width: "100%",
     alignSelf: "center",
   },

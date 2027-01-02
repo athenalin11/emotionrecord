@@ -31,7 +31,9 @@ export const exportAllData = async () => {
       vlog_records: vlogRecords.map(record => ({
         id: record.id,
         timestamp: record.timestamp,
-        video_path: record.video_uri,
+        video_path: record.video_uri && record.video_uri.startsWith('data:')
+          ? `web_video_${record.id}.webm` // web clips are embedded data URLs; export a short reference instead
+          : record.video_uri,
         duration: record.duration
       })),
       gps_records: gpsRecords.map(record => ({

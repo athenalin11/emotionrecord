@@ -6,7 +6,7 @@ export default function WebDemoBanner() {
   return (
     <View style={styles.banner}>
       <Text style={styles.text}>
-        🌐 Web demo (adapted from the Emogo mobile app): data is stored only in your browser. Video recording and push notifications are not supported; everything else works as on mobile.
+        🌐 Web demo (adapted from the Emogo mobile app): data is stored only in your browser. Video uses your webcam; push notifications are not supported. Everything else works as on mobile.
       </Text>
     </View>
   );
