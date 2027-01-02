@@ -71,6 +71,18 @@ https://expo.dev/accounts/athena_11/projects/emogo-frontend-athenalin11/builds/8
 - A short, gentle one-line takeaway; friendly empty states when there isn't enough data
 - Logic lives in `utils/insights.js`, UI in `utils/InsightsCard.js`
 
+### 9. Gentle Suggestions (with sources)
+- Based on your average mood over the last 7 days (or your latest entry), the home screen suggests small lifestyle steps: exercise, diet, sleep, breathing and reaching out
+- Mood-to-body explanations (e.g. stress response / cortisol) are kept general and cautious
+- Every tip links to a public source:
+  - [WHO – Physical activity](https://www.who.int/news-room/fact-sheets/detail/physical-activity)
+  - [WHO – Healthy diet](https://www.who.int/news-room/fact-sheets/detail/healthy-diet)
+  - [NIMH – Caring for Your Mental Health](https://www.nimh.nih.gov/health/topics/caring-for-your-mental-health)
+  - [CDC – About Sleep](https://www.cdc.gov/sleep/about/index.html)
+  - [Cochrane – Exercise for depression (Cooney et al., 2013)](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD004366.pub6/full)
+- **Not medical advice**: the app cannot measure hormone levels, and a disclaimer is shown in the card
+- Content in `utils/suggestions.js`, UI in `utils/SuggestionsCard.js`
+
 ### 8. Mood Colors & Visual Design
 - Morandi-style, muted palette (`utils/theme.js`) for a calm, counseling-room feel
 - Each entry is classified from valence and arousal (`getMood`) into one of five moods:

@@ -5,6 +5,7 @@ import { initDatabase, getAllSentimentRecords, getAllVlogRecords, getAllGpsRecor
 import { requestNotificationPermissions, scheduleDailyNotifications } from "../../utils/notifications";
 import { colors, getMood, shadow } from "../../utils/theme";
 import InsightsCard from "../../utils/InsightsCard";
+import SuggestionsCard from "../../utils/SuggestionsCard";
 
 export default function HomeScreen() {
   const [stats, setStats] = useState({
@@ -132,6 +133,7 @@ export default function HomeScreen() {
         </View>
 
         <InsightsCard records={allSentiments} />
+        <SuggestionsCard records={allSentiments} />
 
         {/* 提示訊息 */}
         <View style={styles.infoBox}>
