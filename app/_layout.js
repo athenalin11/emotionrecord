@@ -50,7 +50,6 @@ export default function RootLayout() {
             title: "History",
             headerBackTitle: "Back",
             headerLeft: () => <CloseButton label="← Back" />,
-            headerRight: () => <CloseButton label="✕" />,
           }}
         />
         {/* This screen is pushed on top of tabs when you navigate to /details */}

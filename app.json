@@ -25,6 +25,8 @@
     "version": "1.0.8",
     "orientation": "portrait",
     "web": {
+      "name": "Emotion Record",
+      "shortName": "Emotion Record",
       "bundler": "metro",
       "output": "single",
       "favicon": "./assets/icon.png"
