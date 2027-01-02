@@ -34,7 +34,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F2EEE8"
     },
     "android": {
       "package": "com.athena11.emogo",

@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
 import { useState, useEffect } from "react";
 import { getAllSentimentRecords, getAllVlogRecords, getAllGpsRecords } from "../utils/database";
+import { colors, getMood, shadow } from "../utils/theme";
 
 export default function HistoryScreen() {
   const [sentimentRecords, setSentimentRecords] = useState([]);
@@ -16,6 +17,22 @@ export default function HistoryScreen() {
     setSentimentRecords(getAllSentimentRecords());
     setVlogRecords(getAllVlogRecords());
     setGpsRecords(getAllGpsRecords());
+  };
+
+  // Vlog / GPS rows have no scores of their own: borrow the color of the mood
+  // entry closest in time (same check-in), falling back to the neutral "tired" tone.
+  const moodNear = (isoString) => {
+    const t = new Date(isoString).getTime();
+    let best = null;
+    let bestDiff = 10 * 60 * 1000; // within 10 minutes
+    sentimentRecords.forEach((s) => {
+      const diff = Math.abs(new Date(s.timestamp).getTime() - t);
+      if (diff <= bestDiff) {
+        best = s;
+        bestDiff = diff;
+      }
+    });
+    return best ? getMood(best.valence, best.arousal) : getMood(5, 1);
   };
 
   const formatDate = (isoString) => {
@@ -38,28 +55,39 @@ export default function HistoryScreen() {
       );
     }
 
-    return sentimentRecords.map((record) => (
-      <View key={record.id} style={styles.recordCard}>
-        <Text style={styles.recordTime}>{formatDate(record.timestamp)}</Text>
+    return sentimentRecords.map((record) => {
+      const mood = getMood(record.valence, record.arousal);
+      return (
+      <View
+        key={record.id}
+        style={[styles.recordCard, { borderLeftColor: mood.color, backgroundColor: mood.soft }]}
+      >
+        <View style={styles.cardHeader}>
+          <Text style={styles.recordTime}>{formatDate(record.timestamp)}</Text>
+          <View style={[styles.moodChip, { backgroundColor: mood.color }]}>
+            <Text style={styles.moodChipText}>{mood.emoji} {mood.label}</Text>
+          </View>
+        </View>
         <View style={styles.recordContent}>
           <View style={styles.scoreRow}>
-            <Text style={styles.scoreLabel}>😊 Valence:</Text>
-            <Text style={styles.scoreValue}>{record.valence}/9</Text>
+            <Text style={styles.scoreLabel}>Valence</Text>
+            <Text style={[styles.scoreValue, { color: mood.color }]}>{record.valence}/9</Text>
           </View>
           <View style={styles.scoreRow}>
-            <Text style={styles.scoreLabel}>⚡ Arousal:</Text>
-            <Text style={styles.scoreValue}>{record.arousal}/9</Text>
+            <Text style={styles.scoreLabel}>Arousal</Text>
+            <Text style={[styles.scoreValue, { color: mood.color }]}>{record.arousal}/9</Text>
           </View>
           <View style={styles.scoreRow}>
-            <Text style={styles.scoreLabel}>💪 Dominance:</Text>
-            <Text style={styles.scoreValue}>{record.dominance}/9</Text>
+            <Text style={styles.scoreLabel}>Dominance</Text>
+            <Text style={[styles.scoreValue, { color: mood.color }]}>{record.dominance}/9</Text>
           </View>
           {record.notes && (
-            <Text style={styles.notes}>📝 {record.notes}</Text>
+            <Text style={styles.notes}>{record.notes}</Text>
           )}
         </View>
       </View>
-    ));
+      );
+    });
   };
 
   const renderVlogRecords = () => {
@@ -71,17 +99,23 @@ export default function HistoryScreen() {
       );
     }
 
-    return vlogRecords.map((record) => (
-      <View key={record.id} style={styles.recordCard}>
+    return vlogRecords.map((record) => {
+      const mood = moodNear(record.timestamp);
+      return (
+      <View
+        key={record.id}
+        style={[styles.recordCard, { borderLeftColor: mood.color, backgroundColor: mood.soft }]}
+      >
         <Text style={styles.recordTime}>{formatDate(record.timestamp)}</Text>
         <View style={styles.recordContent}>
           <Text style={styles.vlogInfo}>🎥 Duration: {record.duration} sec</Text>
           <Text style={styles.vlogPath} numberOfLines={1}>
-            📁 {record.video_uri}
+            {record.video_uri}
           </Text>
         </View>
       </View>
-    ));
+      );
+    });
   };
 
   const renderGpsRecords = () => {
@@ -93,8 +127,13 @@ export default function HistoryScreen() {
       );
     }
 
-    return gpsRecords.map((record) => (
-      <View key={record.id} style={styles.recordCard}>
+    return gpsRecords.map((record) => {
+      const mood = moodNear(record.timestamp);
+      return (
+      <View
+        key={record.id}
+        style={[styles.recordCard, { borderLeftColor: mood.color, backgroundColor: mood.soft }]}
+      >
         <Text style={styles.recordTime}>{formatDate(record.timestamp)}</Text>
         <View style={styles.recordContent}>
           <Text style={styles.gpsInfo}>
@@ -110,13 +149,14 @@ export default function HistoryScreen() {
           )}
         </View>
       </View>
-    ));
+      );
+    });
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.title}>📚 History</Text>
+        <Text style={styles.title}>History</Text>
       </View>
 
       {/* 標籤選擇器 */}
@@ -160,24 +200,25 @@ export default function HistoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: colors.bg,
   },
   header: {
     padding: 20,
-    backgroundColor: "white",
+    backgroundColor: colors.card,
     borderBottomWidth: 1,
-    borderBottomColor: "#e0e0e0",
+    borderBottomColor: colors.border,
   },
   title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "#333",
+    fontSize: 22,
+    fontWeight: "400",
+    letterSpacing: 1,
+    color: colors.text,
   },
   tabContainer: {
     flexDirection: "row",
-    backgroundColor: "white",
+    backgroundColor: colors.card,
     borderBottomWidth: 1,
-    borderBottomColor: "#e0e0e0",
+    borderBottomColor: colors.border,
   },
   tab: {
     flex: 1,
@@ -187,15 +228,15 @@ const styles = StyleSheet.create({
     borderBottomColor: "transparent",
   },
   tabActive: {
-    borderBottomColor: "#4CAF50",
+    borderBottomColor: colors.primary,
   },
   tabText: {
     fontSize: 14,
-    color: "#666",
-    fontWeight: "500",
+    color: colors.textSoft,
+    fontWeight: "400",
   },
   tabTextActive: {
-    color: "#4CAF50",
+    color: colors.primary,
     fontWeight: "600",
   },
   scrollView: {
@@ -203,19 +244,33 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   recordCard: {
-    backgroundColor: "white",
-    borderRadius: 8,
+    backgroundColor: colors.card,
+    borderRadius: 16,
+    borderLeftWidth: 6,
+    borderLeftColor: colors.border,
     padding: 16,
     marginBottom: 12,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
+    ...shadow,
+  },
+  cardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 8,
+  },
+  moodChip: {
+    borderRadius: 12,
+    paddingVertical: 3,
+    paddingHorizontal: 10,
+  },
+  moodChipText: {
+    color: "#FFFFFF",
+    fontSize: 11,
+    fontWeight: "600",
   },
   recordTime: {
     fontSize: 12,
-    color: "#999",
+    color: colors.textSoft,
     marginBottom: 8,
   },
   recordContent: {
@@ -228,32 +283,32 @@ const styles = StyleSheet.create({
   },
   scoreLabel: {
     fontSize: 14,
-    color: "#666",
+    color: colors.textSoft,
   },
   scoreValue: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#4CAF50",
+    color: colors.primary,
   },
   notes: {
     fontSize: 14,
-    color: "#666",
+    color: colors.text,
     marginTop: 8,
     fontStyle: "italic",
   },
   vlogInfo: {
     fontSize: 14,
-    color: "#666",
+    color: colors.text,
     marginBottom: 4,
   },
   vlogPath: {
     fontSize: 12,
-    color: "#999",
+    color: colors.textFaint,
     marginTop: 4,
   },
   gpsInfo: {
     fontSize: 14,
-    color: "#666",
+    color: colors.text,
     marginBottom: 4,
   },
   emptyContainer: {
@@ -264,6 +319,6 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: "#999",
+    color: colors.textFaint,
   },
 });

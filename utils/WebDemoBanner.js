@@ -13,6 +13,6 @@ export default function WebDemoBanner() {
 }
 
 const styles = StyleSheet.create({
-  banner: { backgroundColor: "#FFF3CD", paddingVertical: 8, paddingHorizontal: 12 },
-  text: { color: "#664d03", fontSize: 12, textAlign: "center" },
+  banner: { backgroundColor: "#ECE5D8", paddingVertical: 8, paddingHorizontal: 12 },
+  text: { color: "#6E6558", fontSize: 12, textAlign: "center" },
 });

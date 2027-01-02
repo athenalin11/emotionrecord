@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { useState, useEffect } from "react";
 import * as Location from "expo-location";
 import { insertSentimentRecord, insertVlogRecord, insertGpsRecord } from "../utils/database";
+import { colors, getMood } from "../utils/theme";
 
 // 延遲導入 Camera 以避免初始化錯誤
 let Camera = null;
@@ -37,6 +38,9 @@ export default function RecordScreen() {
 
   // 當前步驟
   const [step, setStep] = useState(1); // 1: 問卷, 2: 錄影, 3: 確認
+
+  // Mood family derived from the current scores (drives the accent colors)
+  const mood = getMood(valence, arousal);
 
   useEffect(() => {
     requestLocationPermission();
@@ -194,8 +198,15 @@ export default function RecordScreen() {
     return (
       <ScrollView style={styles.container}>
         <View style={styles.content}>
-          <Text style={styles.title}>📝 Mood Survey</Text>
+          <Text style={styles.title}>Mood Survey</Text>
           <Text style={styles.subtitle}>Pick the option that best matches how you feel right now (1-9)</Text>
+
+          {/* Live mood preview */}
+          <View style={[styles.moodPreview, { backgroundColor: mood.soft, borderColor: mood.color }]}>
+            <Text style={[styles.moodPreviewText, { color: mood.color }]}>
+              {mood.emoji}  {mood.label}
+            </Text>
+          </View>
 
           {/* Valence: 愉悅度 */}
           <View style={styles.questionContainer}>
@@ -206,7 +217,7 @@ export default function RecordScreen() {
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                   <TouchableOpacity
                     key={num}
-                    style={[styles.scaleButton, valence === num && styles.scaleButtonActive]}
+                    style={[styles.scaleButton, valence === num && [styles.scaleButtonActive, { backgroundColor: mood.color }]]}
                     onPress={() => setValence(num)}
                   >
                     <Text style={[styles.scaleButtonText, valence === num && styles.scaleButtonTextActive]}>
@@ -228,7 +239,7 @@ export default function RecordScreen() {
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                   <TouchableOpacity
                     key={num}
-                    style={[styles.scaleButton, arousal === num && styles.scaleButtonActive]}
+                    style={[styles.scaleButton, arousal === num && [styles.scaleButtonActive, { backgroundColor: mood.color }]]}
                     onPress={() => setArousal(num)}
                   >
                     <Text style={[styles.scaleButtonText, arousal === num && styles.scaleButtonTextActive]}>
@@ -250,7 +261,7 @@ export default function RecordScreen() {
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                   <TouchableOpacity
                     key={num}
-                    style={[styles.scaleButton, dominance === num && styles.scaleButtonActive]}
+                    style={[styles.scaleButton, dominance === num && [styles.scaleButtonActive, { backgroundColor: mood.color }]]}
                     onPress={() => setDominance(num)}
                   >
                     <Text style={[styles.scaleButtonText, dominance === num && styles.scaleButtonTextActive]}>
@@ -277,7 +288,7 @@ export default function RecordScreen() {
           </View>
 
           <TouchableOpacity 
-            style={styles.nextButton} 
+            style={[styles.nextButton, { backgroundColor: mood.color }]} 
             onPress={async () => {
               // 進入錄影步驟前，重新確認位置
               if (!location) {
@@ -434,10 +445,10 @@ export default function RecordScreen() {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.title}>✅ Review Entry</Text>
+        <Text style={styles.title}>Review Entry</Text>
         
-        <View style={styles.summaryCard}>
-          <Text style={styles.summaryTitle}>📊 Mood Survey</Text>
+        <View style={[styles.summaryCard, { backgroundColor: mood.soft, borderLeftColor: mood.color, borderLeftWidth: 6 }]}>
+          <Text style={[styles.summaryTitle, { color: mood.color }]}>{mood.emoji}  {mood.label}</Text>
           <Text style={styles.summaryText}>Valence: {valence}/9</Text>
           <Text style={styles.summaryText}>Arousal: {arousal}/9</Text>
           <Text style={styles.summaryText}>Dominance: {dominance}/9</Text>
@@ -479,7 +490,7 @@ export default function RecordScreen() {
         </View>
 
         <TouchableOpacity 
-          style={[styles.saveButton, !location && styles.saveButtonDisabled]} 
+          style={[styles.saveButton, { backgroundColor: mood.color }, !location && styles.saveButtonDisabled]} 
           onPress={saveAllData}
           disabled={!location}
         >
@@ -499,45 +510,61 @@ export default function RecordScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: colors.bg,
   },
   centerContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
+    backgroundColor: colors.bg,
   },
   content: {
     padding: 20,
+    maxWidth: 560,
+    width: "100%",
+    alignSelf: "center",
   },
   title: {
-    fontSize: 28,
-    fontWeight: "bold",
+    fontSize: 26,
+    fontWeight: "300",
+    letterSpacing: 1,
     marginBottom: 8,
-    color: "#333",
+    color: colors.text,
   },
   subtitle: {
-    fontSize: 16,
-    color: "#666",
+    fontSize: 14,
+    color: colors.textSoft,
+    marginBottom: 20,
+  },
+  moodPreview: {
+    borderWidth: 1,
+    borderRadius: 16,
+    paddingVertical: 12,
+    alignItems: "center",
     marginBottom: 24,
+  },
+  moodPreviewText: {
+    fontSize: 17,
+    fontWeight: "500",
   },
   questionContainer: {
     marginBottom: 24,
   },
   questionLabel: {
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 16,
+    fontWeight: "500",
     marginBottom: 12,
-    color: "#333",
+    color: colors.text,
   },
   scaleContainer: {
-    backgroundColor: "white",
-    borderRadius: 8,
+    backgroundColor: colors.card,
+    borderRadius: 16,
     padding: 16,
   },
   scaleLabel: {
     fontSize: 12,
-    color: "#666",
+    color: colors.textSoft,
     marginBottom: 8,
   },
   scaleButtons: {
@@ -546,45 +573,47 @@ const styles = StyleSheet.create({
     marginVertical: 12,
   },
   scaleButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    backgroundColor: "#e0e0e0",
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: colors.chip,
     justifyContent: "center",
     alignItems: "center",
   },
   scaleButtonActive: {
-    backgroundColor: "#4CAF50",
+    backgroundColor: colors.primary,
   },
   scaleButtonText: {
     fontSize: 14,
-    color: "#666",
-    fontWeight: "600",
+    color: colors.textSoft,
+    fontWeight: "500",
   },
   scaleButtonTextActive: {
     color: "white",
   },
   textInput: {
-    backgroundColor: "white",
-    borderRadius: 8,
-    padding: 12,
-    fontSize: 16,
+    backgroundColor: colors.card,
+    borderRadius: 16,
+    padding: 14,
+    fontSize: 15,
+    color: colors.text,
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: colors.border,
     minHeight: 80,
     textAlignVertical: "top",
   },
   nextButton: {
-    backgroundColor: "#4CAF50",
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: 16,
     padding: 16,
     alignItems: "center",
     marginTop: 16,
   },
   nextButtonText: {
     color: "white",
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 16,
+    fontWeight: "500",
+    letterSpacing: 0.5,
   },
   cameraContainer: {
     flex: 1,
@@ -623,7 +652,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 4,
-    borderColor: "#FF5252",
+    borderColor: colors.danger,
   },
   recordButtonActive: {
     opacity: 0.7,
@@ -632,11 +661,11 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: "#FF5252",
+    backgroundColor: colors.danger,
   },
   recordingText: {
     fontSize: 18,
-    color: "#FF5252",
+    color: colors.danger,
     fontWeight: "bold",
     marginTop: 20,
     backgroundColor: "white",
@@ -644,8 +673,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   retakeButton: {
-    backgroundColor: "#FF9800",
-    borderRadius: 8,
+    backgroundColor: colors.neutral,
+    borderRadius: 16,
     padding: 16,
     alignItems: "center",
     marginTop: 12,
@@ -653,43 +682,44 @@ const styles = StyleSheet.create({
   retakeButtonText: {
     color: "white",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "500",
   },
   summaryCard: {
-    backgroundColor: "white",
-    borderRadius: 8,
+    backgroundColor: colors.card,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 16,
   },
   summaryTitle: {
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 16,
+    fontWeight: "500",
     marginBottom: 8,
-    color: "#333",
+    color: colors.text,
   },
   summaryText: {
     fontSize: 14,
-    color: "#666",
+    color: colors.textSoft,
     marginBottom: 4,
   },
   saveButton: {
-    backgroundColor: "#4CAF50",
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: 16,
     padding: 16,
     alignItems: "center",
     marginTop: 16,
   },
   saveButtonDisabled: {
-    backgroundColor: "#CCCCCC",
+    backgroundColor: "#CFC8BD",
   },
   saveButtonText: {
     color: "white",
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 16,
+    fontWeight: "500",
+    letterSpacing: 0.5,
   },
   retryLocationButton: {
-    backgroundColor: "#2196F3",
-    borderRadius: 8,
+    backgroundColor: colors.secondary,
+    borderRadius: 12,
     padding: 12,
     alignItems: "center",
     marginTop: 12,
@@ -697,11 +727,11 @@ const styles = StyleSheet.create({
   retryLocationButtonText: {
     color: "white",
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: "500",
   },
   cancelButton: {
-    backgroundColor: "#9E9E9E",
-    borderRadius: 8,
+    backgroundColor: colors.neutral,
+    borderRadius: 16,
     padding: 16,
     alignItems: "center",
     marginTop: 12,
@@ -709,23 +739,23 @@ const styles = StyleSheet.create({
   cancelButtonText: {
     color: "white",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "500",
   },
   permissionText: {
     fontSize: 18,
     textAlign: "center",
     marginBottom: 20,
-    color: "#666",
+    color: colors.textSoft,
   },
   permissionButton: {
-    backgroundColor: "#2196F3",
-    borderRadius: 8,
+    backgroundColor: colors.secondary,
+    borderRadius: 16,
     padding: 16,
     paddingHorizontal: 32,
   },
   permissionButtonText: {
     color: "white",
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: "500",
   },
 });

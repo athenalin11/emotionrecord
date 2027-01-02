@@ -1,5 +1,6 @@
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform } from "react-native";
 import Alert from "../../utils/alert";
+import { colors, shadow } from "../../utils/theme";
 import { useState, useEffect } from "react";
 import { exportAllData, exportSentimentData, exportVlogData, exportGpsData } from "../../utils/exportData";
 import { clearAllData, getAllSentimentRecords, getAllVlogRecords, getAllGpsRecords } from "../../utils/database";
@@ -199,28 +200,33 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: colors.bg,
   },
   content: {
     padding: 20,
+    maxWidth: 560,
+    width: "100%",
+    alignSelf: "center",
   },
   title: {
-    fontSize: 28,
-    fontWeight: "bold",
+    fontSize: 26,
+    fontWeight: "300",
+    letterSpacing: 1,
     marginBottom: 24,
-    color: "#333",
+    color: colors.text,
   },
   section: {
-    backgroundColor: "white",
-    borderRadius: 8,
+    backgroundColor: colors.card,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 16,
+    ...shadow,
   },
   sectionTitle: {
-    fontSize: 18,
-    fontWeight: "600",
+    fontSize: 16,
+    fontWeight: "500",
     marginBottom: 12,
-    color: "#333",
+    color: colors.text,
   },
   statsContainer: {
     marginTop: 8,
@@ -230,32 +236,32 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: "#f0f0f0",
+    borderBottomColor: colors.border,
   },
   statLabel: {
     fontSize: 14,
-    color: "#666",
+    color: colors.textSoft,
   },
   statValue: {
     fontSize: 14,
     fontWeight: "600",
-    color: "#4CAF50",
+    color: colors.primary,
   },
   button: {
-    backgroundColor: "#4CAF50",
-    borderRadius: 8,
+    backgroundColor: colors.primary,
+    borderRadius: 14,
     padding: 12,
     alignItems: "center",
     marginBottom: 8,
   },
   buttonText: {
     color: "white",
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 15,
+    fontWeight: "500",
   },
   buttonSecondary: {
-    backgroundColor: "#2196F3",
-    borderRadius: 8,
+    backgroundColor: colors.secondary,
+    borderRadius: 14,
     padding: 12,
     alignItems: "center",
     marginBottom: 8,
@@ -263,27 +269,27 @@ const styles = StyleSheet.create({
   buttonSecondaryText: {
     color: "white",
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: "500",
   },
   dangerButton: {
-    backgroundColor: "#F44336",
-    borderRadius: 8,
+    backgroundColor: colors.danger,
+    borderRadius: 14,
     padding: 12,
     alignItems: "center",
   },
   dangerButtonText: {
     color: "white",
-    fontSize: 16,
-    fontWeight: "600",
+    fontSize: 15,
+    fontWeight: "500",
   },
   infoText: {
     fontSize: 14,
-    color: "#666",
+    color: colors.textSoft,
     marginBottom: 12,
   },
   aboutText: {
     fontSize: 14,
-    color: "#666",
+    color: colors.textSoft,
     marginBottom: 4,
   },
 });

@@ -1,8 +1,9 @@
-import { View, Text, Button, StyleSheet, ScrollView } from "react-native";
-import { Link } from "expo-router";
-import { useEffect, useState } from "react";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
+import { Link, useFocusEffect } from "expo-router";
+import { useEffect, useState, useCallback } from "react";
 import { initDatabase, getAllSentimentRecords, getAllVlogRecords, getAllGpsRecords } from "../../utils/database";
 import { requestNotificationPermissions, scheduleDailyNotifications } from "../../utils/notifications";
+import { colors, getMood, shadow } from "../../utils/theme";
 
 export default function HomeScreen() {
   const [stats, setStats] = useState({
@@ -10,6 +11,7 @@ export default function HomeScreen() {
     vlogCount: 0,
     gpsCount: 0,
   });
+  const [recentMoods, setRecentMoods] = useState([]);
 
   useEffect(() => {
     // 初始化資料庫
@@ -21,6 +23,13 @@ export default function HomeScreen() {
     // 載入統計資料
     loadStats();
   }, []);
+
+  // Refresh when returning from the record screen
+  useFocusEffect(
+    useCallback(() => {
+      loadStats();
+    }, [])
+  );
 
   const setupNotifications = async () => {
     const granted = await requestNotificationPermissions();
@@ -39,17 +48,45 @@ export default function HomeScreen() {
       vlogCount: vlogs.length,
       gpsCount: gps.length,
     });
+
+    // Latest 7 entries, oldest -> newest (records come back newest first)
+    setRecentMoods(
+      sentiments
+        .slice(0, 7)
+        .reverse()
+        .map((r) => ({ id: r.id, mood: getMood(r.valence, r.arousal) }))
+    );
   };
+
+  const latestMood = recentMoods.length ? recentMoods[recentMoods.length - 1].mood : null;
 
   return (
     <ScrollView style={styles.scrollView}>
       <View style={styles.container}>
-        <Text style={styles.title}>📊 Emogo</Text>
-        <Text style={styles.subtitle}>Experience Sampling App</Text>
+        <Text style={styles.title}>Emogo</Text>
+        <Text style={styles.subtitle}>A quiet place to check in with yourself</Text>
+
+        {/* Recent mood */}
+        <View
+          style={[
+            styles.moodCard,
+            latestMood && { backgroundColor: latestMood.soft },
+          ]}
+        >
+          <Text style={styles.moodCardLabel}>Lately you've felt</Text>
+          <Text style={[styles.moodCardTitle, latestMood && { color: latestMood.color }]}>
+            {latestMood ? `${latestMood.emoji}  ${latestMood.label}` : "No entries yet"}
+          </Text>
+          <View style={styles.dotRow}>
+            {recentMoods.map((m) => (
+              <View key={m.id} style={[styles.dot, { backgroundColor: m.mood.color }]} />
+            ))}
+          </View>
+        </View>
 
         {/* 統計資料卡片 */}
         <View style={styles.statsCard}>
-          <Text style={styles.statsTitle}>📈 Records So Far</Text>
+          <Text style={styles.statsTitle}>Records So Far</Text>
           <View style={styles.statsRow}>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>{stats.sentimentCount}</Text>
@@ -69,29 +106,31 @@ export default function HomeScreen() {
         {/* 功能按鈕 */}
         <View style={styles.buttonContainer}>
           <Link href="/record" asChild>
-            <Button title="📝 New Entry" color="#4CAF50" />
-          </Link>
-          
-          <View style={styles.spacing} />
-          
-          <Link href="/history" asChild>
-            <Button title="📚 View History" color="#2196F3" />
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.primary }]}>
+              <Text style={styles.btnText}>New Entry</Text>
+            </TouchableOpacity>
           </Link>
 
-          <View style={styles.spacing} />
+          <Link href="/history" asChild>
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.secondary }]}>
+              <Text style={styles.btnText}>View History</Text>
+            </TouchableOpacity>
+          </Link>
 
           <Link href="/(tabs)/settings" asChild>
-            <Button title="⚙️ Settings" color="#9E9E9E" />
+            <TouchableOpacity style={[styles.btn, { backgroundColor: colors.neutral }]}>
+              <Text style={styles.btnText}>Settings</Text>
+            </TouchableOpacity>
           </Link>
         </View>
 
         {/* 提示訊息 */}
         <View style={styles.infoBox}>
           <Text style={styles.infoText}>
-            💡 Daily reminders arrive at 10:00, 15:00 and 20:00
+            Daily reminders arrive at 10:00, 15:00 and 20:00
           </Text>
           <Text style={styles.infoText}>
-            📱 Tap "New Entry" to log your mood, a short video and your location
+            Tap "New Entry" to log your mood, a short video and your location
           </Text>
         </View>
       </View>
@@ -102,42 +141,71 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
+    backgroundColor: colors.bg,
   },
   container: {
     flex: 1,
     padding: 20,
+    maxWidth: 560,
+    width: "100%",
+    alignSelf: "center",
   },
   title: {
     fontSize: 32,
-    fontWeight: "bold",
+    fontWeight: "300",
+    letterSpacing: 2,
     textAlign: "center",
-    marginTop: 20,
-    marginBottom: 8,
-    color: "#333",
+    marginTop: 16,
+    marginBottom: 6,
+    color: colors.text,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 14,
     textAlign: "center",
-    color: "#666",
-    marginBottom: 30,
+    color: colors.textSoft,
+    marginBottom: 24,
+  },
+  moodCard: {
+    backgroundColor: colors.chip,
+    borderRadius: 20,
+    padding: 20,
+    marginBottom: 16,
+  },
+  moodCardLabel: {
+    fontSize: 12,
+    color: colors.textSoft,
+    letterSpacing: 1,
+    textTransform: "uppercase",
+  },
+  moodCardTitle: {
+    fontSize: 22,
+    fontWeight: "500",
+    color: colors.textSoft,
+    marginTop: 6,
+  },
+  dotRow: {
+    flexDirection: "row",
+    marginTop: 14,
+    minHeight: 14,
+  },
+  dot: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    marginRight: 8,
   },
   statsCard: {
-    backgroundColor: "white",
-    borderRadius: 12,
+    backgroundColor: colors.card,
+    borderRadius: 20,
     padding: 20,
-    marginBottom: 24,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    marginBottom: 20,
+    ...shadow,
   },
   statsTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
+    fontSize: 16,
+    fontWeight: "500",
     marginBottom: 16,
-    color: "#333",
+    color: colors.text,
   },
   statsRow: {
     flexDirection: "row",
@@ -148,30 +216,39 @@ const styles = StyleSheet.create({
   },
   statNumber: {
     fontSize: 28,
-    fontWeight: "bold",
-    color: "#4CAF50",
+    fontWeight: "300",
+    color: colors.primary,
   },
   statLabel: {
     fontSize: 12,
-    color: "#666",
+    color: colors.textSoft,
     marginTop: 4,
   },
   buttonContainer: {
-    marginBottom: 24,
+    marginBottom: 20,
   },
-  spacing: {
-    height: 12,
+  btn: {
+    borderRadius: 16,
+    paddingVertical: 14,
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  btnText: {
+    color: colors.primaryText,
+    fontSize: 16,
+    fontWeight: "500",
+    letterSpacing: 0.5,
   },
   infoBox: {
-    backgroundColor: "#E3F2FD",
-    borderRadius: 8,
+    backgroundColor: colors.chip,
+    borderRadius: 16,
     padding: 16,
-    marginTop: 12,
+    marginTop: 4,
   },
   infoText: {
-    fontSize: 14,
-    color: "#1976D2",
-    marginBottom: 8,
-    lineHeight: 20,
+    fontSize: 13,
+    color: colors.textSoft,
+    marginBottom: 6,
+    lineHeight: 19,
   },
 });
