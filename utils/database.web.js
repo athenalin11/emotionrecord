@@ -54,9 +54,34 @@ const seedDemoData = () => {
   localStorage.setItem(SEEDED_KEY, '1');
 };
 
+// Older sentiment-only demo entries so the Insights comparison has something to show
+const seedHistoryDemo = () => {
+  if (localStorage.getItem('emogo_demo_history_seeded')) return;
+  if (!localStorage.getItem(SEEDED_KEY) && read(KEYS.sentiment).length) return;
+  const now = Date.now();
+  const days = (d) => new Date(now - d * 86400000).toISOString();
+  // [daysAgo, valence, arousal, dominance]
+  [
+    [3, 7, 5, 6], [5, 6, 3, 6], [8, 7, 6, 7], [11, 5, 4, 5], [14, 6, 4, 6],
+    [18, 7, 5, 6], [23, 5, 3, 5], [27, 8, 6, 7],
+    [33, 4, 7, 3], [36, 3, 4, 3], [40, 5, 3, 4], [44, 4, 6, 4],
+    [48, 3, 3, 3], [52, 5, 5, 5], [56, 4, 7, 4],
+  ].forEach(([d, v, a, dom]) =>
+    insert(KEYS.sentiment, {
+      timestamp: days(d),
+      valence: v,
+      arousal: a,
+      dominance: dom,
+      notes: '(Demo data)',
+    })
+  );
+  localStorage.setItem('emogo_demo_history_seeded', '1');
+};
+
 export const initDatabase = () => {
   try {
     seedDemoData();
+    seedHistoryDemo();
     console.log('✅ Web storage initialized (localStorage)');
   } catch (error) {
     console.error('❌ Web storage initialization error:', error);

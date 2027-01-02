@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { initDatabase, getAllSentimentRecords, getAllVlogRecords, getAllGpsRecords } from "../../utils/database";
 import { requestNotificationPermissions, scheduleDailyNotifications } from "../../utils/notifications";
 import { colors, getMood, shadow } from "../../utils/theme";
+import InsightsCard from "../../utils/InsightsCard";
 
 export default function HomeScreen() {
   const [stats, setStats] = useState({
@@ -12,6 +13,7 @@ export default function HomeScreen() {
     gpsCount: 0,
   });
   const [recentMoods, setRecentMoods] = useState([]);
+  const [allSentiments, setAllSentiments] = useState([]);
 
   useEffect(() => {
     // 初始化資料庫
@@ -43,6 +45,7 @@ export default function HomeScreen() {
     const vlogs = getAllVlogRecords();
     const gps = getAllGpsRecords();
 
+    setAllSentiments(sentiments);
     setStats({
       sentimentCount: sentiments.length,
       vlogCount: vlogs.length,
@@ -104,6 +107,8 @@ export default function HomeScreen() {
           </View>
         </View>
         </View>
+
+        <InsightsCard records={allSentiments} />
 
         {/* 功能按鈕 */}
         <View style={styles.buttonContainer}>
