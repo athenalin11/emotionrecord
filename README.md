@@ -4,6 +4,8 @@ An experience sampling app that collects users' emotional states through a struc
 
 ## 🌐 Web Demo (adapted version)
 
+**Live demo: https://athenalin11.github.io/emotionrecord/**
+
 A web version is available for online viewing. **It is an adapted version of the original mobile app, not the original product.** The mobile app's code and behavior are unchanged; the differences are:
 
 | Feature | Mobile app (original) | Web demo |
@@ -15,7 +17,7 @@ A web version is available for online viewing. **It is an adapted version of the
 | Dialogs | Native Alert | Browser alert / confirm (`utils/alert.web.js`) |
 | GPS | Device location | Browser geolocation (requires HTTPS and permission) |
 
-On first visit, 3 records labeled "Demo data" are added; you can clear them in Settings.
+On first visit, 3 records labeled "Demo data" are added, plus ~15 older mood entries so the Insights comparison has something to show; you can clear them in Settings.
 
 Run locally: `npm run web`. Build: `npx expo export -p web` (outputs `dist/`, deployable to GitHub Pages / Vercel / Netlify / EAS Hosting).
 
@@ -61,6 +63,31 @@ https://expo.dev/accounts/athena_11/projects/emogo-frontend-athenalin11/builds/8
 - Choose where to save via the system share sheet
 - Includes all mood, video and GPS records
 
+### 7. Insights (period comparison)
+- Home screen card with a **7 / 30 / 90 day** switch
+- Averages of valence, arousal and dominance for the selected period
+- Compared with the **previous period of the same length** (▲ / ▼ difference, plus a thinner grey bar for the earlier period)
+- Mood mix: stacked bar and chips showing how many entries fell into each mood
+- A short, gentle one-line takeaway; friendly empty states when there isn't enough data
+- Logic lives in `utils/insights.js`, UI in `utils/InsightsCard.js`
+
+### 8. Mood Colors & Visual Design
+- Morandi-style, muted palette (`utils/theme.js`) for a calm, counseling-room feel
+- Each entry is classified from valence and arousal (`getMood`) into one of five moods:
+
+| Mood | Color | Rule (valence / arousal) |
+|---|---|---|
+| 😊 Happy | Goose yellow / warm orange | valence ≥ 6, arousal ≥ 6 |
+| 😌 Calm | Sage green / haze blue | valence ≥ 6, arousal < 6 |
+| 😔 Low | Deep sea / grey-blue | valence ≤ 4, arousal < 6 |
+| 😰 Anxious | Coral / terracotta | valence ≤ 4 (or 5), arousal ≥ 6 (or 7) |
+| 😴 Tired | Oat / warm grey | low arousal, neutral valence |
+
+- The record flow shows a live mood preview while you move the sliders
+- History cards are tinted by mood (video and GPS entries borrow the color of the nearest mood entry within 10 minutes)
+- Home shows "Lately you've felt" with dots for the last 7 entries
+- Responsive layout: cards wrap into columns on desktop and stack on phones
+
 ## Project Structure
 
 ```
@@ -79,6 +106,9 @@ utils/
 ├── database.web.js     # localStorage operations (web)
 ├── alert.js / alert.web.js  # Alert wrapper (native / web)
 ├── exportData.js       # Data export
+├── insights.js         # Period averages & comparison logic
+├── InsightsCard.js     # Insights card UI
+├── theme.js            # Colors, moods, getMood()
 ├── notifications.js    # Notification scheduling
 └── WebDemoBanner.js    # Banner shown on the web demo
 data/

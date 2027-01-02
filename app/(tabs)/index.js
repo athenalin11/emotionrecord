@@ -66,7 +66,7 @@ export default function HomeScreen() {
   return (
     <ScrollView style={styles.scrollView}>
       <View style={styles.container}>
-        <Text style={styles.title}>Emogo</Text>
+        <Text style={styles.title}>Emotion Record</Text>
         <Text style={styles.subtitle}>A quiet place to check in with yourself</Text>
 
         {/* Recent mood + statistics: side by side on wide screens, stacked on phones */}
