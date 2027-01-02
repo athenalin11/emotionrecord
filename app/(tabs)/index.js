@@ -108,8 +108,6 @@ export default function HomeScreen() {
         </View>
         </View>
 
-        <InsightsCard records={allSentiments} />
-
         {/* 功能按鈕 */}
         <View style={styles.buttonContainer}>
           {/* Note: <Link asChild> merges `style` with object spread, so pass a flattened
@@ -132,6 +130,8 @@ export default function HomeScreen() {
             </TouchableOpacity>
           </Link>
         </View>
+
+        <InsightsCard records={allSentiments} />
 
         {/* 提示訊息 */}
         <View style={styles.infoBox}>
